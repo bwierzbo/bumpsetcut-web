@@ -13,6 +13,8 @@ export const REPORT_REASONS: Record<string, string> = {
   self_harm: "Self-harm or suicide",
   other: "Something else",
 };
+// What the person it is about reads, after "Reason:".
+export const SEEN_REASONS: Record<string, string> = { ...REPORT_REASONS, other: "Against our Community Guidelines" };
 export const URGENT_REASONS = ["self_harm", "violence"];
 // What the Community Guidelines promise.
 export const REVIEW_HOURS = 24;

@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin";
-import { ACCOUNT_ACTIONS, deleteReportedFiles, REPORT_REASONS, requireNotBanned } from "@/lib/reports";
+import { ACCOUNT_ACTIONS, deleteReportedFiles, requireNotBanned, SEEN_REASONS } from "@/lib/reports";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
 const PROBLEMS: Record<string, string> = {
   REPORT_NOT_OPEN: "This report is already closed. Reload the page.",
-  REPORT_CONTENT_GONE: "It was already deleted by its owner. Choose “No violation” or “Handled” to close the report.",
+  REPORT_CONTENT_GONE: "It was already deleted by its owner. Choose “Keep” and close the report.",
   REPORT_CANNOT_REMOVE: "A profile can't be removed here.",
-  REPORT_ALREADY_BANNED: "This person is already banned. Set the account to “Nothing more” and try again.",
+  REPORT_ALREADY_BANNED: "This person is already banned. Reload the page and try again.",
   REPORT_NO_ACCOUNT: "Their account no longer exists.",
   ACTION_NOT_OPEN: "This was already taken back. Reload the page.",
   EMAIL_NOT_BANNED: "That email address isn't banned. Check the spelling.",
@@ -27,11 +27,11 @@ export async function closeReport(_: string | null, form: FormData): Promise<str
   await requireAdmin();
   const id = String(form.get("id") ?? "");
   const outcome = String(form.get("outcome") ?? "");
-  const reason = REPORT_REASONS[String(form.get("reason") ?? "")] ?? null;
+  const reason = SEEN_REASONS[String(form.get("reason") ?? "")] ?? null;
   const chosen = String(form.get("account") ?? "");
   const account = Object.hasOwn(ACCOUNT_ACTIONS, chosen) ? ACCOUNT_ACTIONS[chosen] : null;
   if (chosen && !account) return "Choose what happens to the account again.";
-  if (account && outcome === "dismissed") return "“No violation” can't go with a decision about the account.";
+  if (account && outcome === "dismissed") return "“No rule was broken” can't go with a decision about the account.";
   if ((account || outcome === "removed") && !reason) return "Choose a reason first. The person it is about can see it.";
 
   try {

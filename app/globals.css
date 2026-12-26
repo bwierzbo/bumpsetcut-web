@@ -110,3 +110,9 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The part of a wait that is still left, on a light page. */
+.tape-left {
+  background-color: #ececf1;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 4px, rgba(26, 35, 50, 0.16) 4px 5px);
+}
