@@ -1,6 +1,6 @@
 # Privacy Policy for BumpSetCut
 
-**Last Updated:** December 25, 2026
+**Last Updated:** December 26, 2026
 
 BumpSetCut ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App").
 
@@ -102,7 +102,7 @@ The following information is visible to other users:
 - If your account is private: those only to followers you accept
 - Your comments, to anyone who can see the post
 
-A post's location is stored rounded to about a kilometer. A video already open or copied as a link stays reachable by that link until the post is deleted.
+A post's location is stored rounded to about a kilometer. The app and our website open videos through links that work for one hour. A video already open or copied as a link can stay reachable by that link until the hour is up.
 
 ### 3.2 Service Providers
 We share information with trusted third-party service providers:

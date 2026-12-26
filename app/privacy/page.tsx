@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 25, 2026
+              Last Updated: December 26, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               BumpSetCut (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
@@ -338,9 +338,10 @@ export default function PrivacyPage() {
               <li>Your comments, to anyone who can see the post</li>
             </ul>
             <p className="text-foreground-muted leading-relaxed mb-6">
-              A post&apos;s location is stored rounded to about a kilometer. A
-              video already open or copied as a link stays reachable by that
-              link until the post is deleted.
+              A post&apos;s location is stored rounded to about a kilometer. The
+              app and our website open videos through links that work for one
+              hour. A video already open or copied as a link can stay reachable
+              by that link until the hour is up.
             </p>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
