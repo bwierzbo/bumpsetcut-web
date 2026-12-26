@@ -62,6 +62,7 @@ We use the collected information for the following purposes:
 - Store and organize your video library
 - Enable social features (sharing highlights, comments, likes, follows)
 - Provide personalized feeds based on your follows and preferences
+- Suggest accounts to follow, based on who the people you follow follow and who has posted lately. Private accounts and people under 18 are never suggested
 
 ### 2.2 Account Management
 - Create and manage your account via Apple Sign-In

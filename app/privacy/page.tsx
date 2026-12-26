@@ -233,6 +233,11 @@ export default function PrivacyPage() {
               <li>
                 Provide personalized feeds based on your follows and preferences
               </li>
+              <li>
+                Suggest accounts to follow, based on who the people you follow
+                follow and who has posted lately. Private accounts and people
+                under 18 are never suggested
+              </li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
