@@ -198,7 +198,7 @@ export default async function ModerationPage() {
                     <span className="font-semibold">{name(action.person)}</span>: {what(action)}, {action.reason}
                     <span className="block text-foreground-muted">
                       {day(action.created_at)}
-                      {action.expires_at && `, ends ${day(action.expires_at)}`}
+                      {action.expires_at && `, ${new Date(action.expires_at) > new Date() ? "ends" : "ended"} ${day(action.expires_at)}`}
                     </span>
                   </span>
                   <LiftForm id={action.id} what={`${what(action)} of ${name(action.person)}`} />

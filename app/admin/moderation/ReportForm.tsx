@@ -30,9 +30,11 @@ export function ReportForm({
   const [problem, act, busy] = useActionState(closeReport, null);
   // Sent from this state, not as a form: React empties a form after its action,
   // and a refused decision must not quietly become a milder one.
-  const [account, setAccount] = useState("");
+  const [chosen, setAccount] = useState("");
   const [reason, setReason] = useState(suggested);
   const [note, setNote] = useState("");
+  // Banned from another report meanwhile: the menu is gone, and so is the choice.
+  const account = canAct ? chosen : "";
   const decision = accountActions[account];
   const thing = kind.toLowerCase();
   const close = (outcome: "dismissed" | "reviewed" | "removed") => () => {

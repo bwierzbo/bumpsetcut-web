@@ -213,18 +213,17 @@ export async function closedReports(): Promise<Report[]> {
   ) as unknown as Report[];
 }
 
-/** What a moderator can still take back: every ban and running suspension, and
- *  warnings for as long as someone can object. */
+/** What a moderator can still take back: every ban, and warnings and suspensions
+ *  for as long as someone can object. No suspension runs longer than that. */
 export async function standingActions(): Promise<Action[]> {
-  const now = new Date();
-  const appealable = new Date(now.getTime() - APPEAL_DAYS * 86_400_000).toISOString();
+  const appealable = new Date(Date.now() - APPEAL_DAYS * 86_400_000).toISOString();
   return must(
     await supabaseAdmin
       .from("moderation_actions")
       .select(ACTION_COLUMNS)
       .is("lifted_at", null)
       .or(
-        `action_type.eq.account_banned,and(action_type.eq.account_suspended,expires_at.gt.${now.toISOString()}),and(action_type.eq.warning,created_at.gt.${appealable})`
+        `action_type.eq.account_banned,and(action_type.in.(warning,account_suspended),created_at.gt.${appealable})`
       )
       .order("created_at", { ascending: false })
   ) as unknown as Action[];
