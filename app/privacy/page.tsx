@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: November 28, 2026
+              Last Updated: December 25, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               BumpSetCut (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
@@ -57,6 +57,14 @@ export default function PrivacyPage() {
                 content you create
               </li>
               <li>
+                <strong>Your Age Group:</strong> When you use an account we ask
+                for your birthday. We work out your age group from it (under
+                13, 13 to 17, or 18 and over) and do not keep the date. If you
+                are 13 to 17 we also keep the first day of the month after your
+                18th birthday, so the App knows when you become an adult. Nobody
+                else sees your age group.
+              </li>
+              <li>
                 <strong>Profile Information:</strong> Bio, profile
                 customization, and preferences
               </li>
@@ -70,9 +78,9 @@ export default function PrivacyPage() {
                 device&apos;s location.
               </li>
               <li>
-                <strong>Footage for Training (on unless you turn it off):</strong>{" "}
+                <strong>Footage for Training (only if you say yes):</strong>{" "}
                 Clips of the rallies the App finds in the videos you process,
-                with what the detector saw in them, are sent to us to improve
+                with what the detector saw in them, sent to us to improve
                 detection. Section 1.4 says exactly what is sent and how to
                 turn it off.
               </li>
@@ -127,13 +135,12 @@ export default function PrivacyPage() {
               1.4 Footage Shared to Improve Rally Detection
             </h3>
             <p className="text-foreground-muted leading-relaxed mb-4">
-              <strong>
-                Footage sharing is on unless you turn it off. In the European
-                Economic Area and the United Kingdom it is off until you say
-                yes.
-              </strong>{" "}
-              The first-run tutorial tells you this and lets you choose there. You can turn it off or back on at any time in Settings
-              &rarr; Improve Detection &rarr; Contribute Training Clips.
+              <strong>Footage sharing is off until you say yes.</strong> The
+              first-run tutorial asks you. You can turn it on or off at any time
+              in Settings &rarr; Improve Detection &rarr; Contribute Training
+              Clips. Before December 2026, test versions of the App turned it on
+              by default outside the European Economic Area and the United
+              Kingdom; if yours did, it stays on until you turn it off there.
             </p>
             <p className="text-foreground-muted leading-relaxed mb-4">
               While it is on, after the App processes a video it sends us:
@@ -158,8 +165,9 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
                 Clips are sent on Wi-Fi only, never on cellular data, and only
-                while you are signed in to an account. They are tied to your
-                account.
+                while you are signed in to an account and have given your
+                birthday, and never from an account under 13. They are tied to
+                your account.
               </li>
               <li>
                 We use them only to train and test the App&apos;s rally and
@@ -208,12 +216,12 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
                 Process videos to detect and extract volleyball rallies using
-                on-device machine learning (CoreML).{" "}
+                machine learning.{" "}
                 <strong>
                   Rally detection runs entirely on your device — finding your
                   rallies never needs your video to leave it.
                 </strong>{" "}
-                Separately, unless you turn footage sharing off, clips of the
+                Separately, only if you turn footage sharing on, clips of the
                 rallies it found are sent to us afterward to improve detection
                 (section 1.4).
               </li>
@@ -285,6 +293,11 @@ export default function PrivacyPage() {
                 Prevent spam, harassment, and inappropriate content
               </li>
               <li>Maintain a safe community environment</li>
+              <li>
+                Use your age group to start accounts of people under 18 as
+                private, and to allow direct messages only between people who
+                told us they are 18 or over
+              </li>
             </ul>
 
             {/* Section 3 */}
@@ -302,13 +315,23 @@ export default function PrivacyPage() {
             <p className="text-foreground-muted leading-relaxed mb-4">
               The following information is visible to other users:
             </p>
-            <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
-              <li>Your username and display name</li>
-              <li>Profile picture and bio</li>
-              <li>Public rally highlights you share</li>
-              <li>Comments and likes on public content</li>
-              <li>Follower/following relationships</li>
+            <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-4">
+              <li>Your username, profile picture, bio and team</li>
+              <li>Your follower, following and post counts</li>
+              <li>
+                If your account is public: the highlights you share, your player
+                information, and who you follow and who follows you
+              </li>
+              <li>
+                If your account is private: those only to followers you accept
+              </li>
+              <li>Your comments, to anyone who can see the post</li>
             </ul>
+            <p className="text-foreground-muted leading-relaxed mb-6">
+              A post&apos;s location is stored rounded to about a kilometer. A
+              video already open or copied as a link stays reachable by that
+              link until the post is deleted.
+            </p>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
               3.2 Service Providers
@@ -462,7 +485,9 @@ export default function PrivacyPage() {
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>Block users to control who sees your content</li>
-              <li>Make your profile private</li>
+              <li>
+                Make your account private (Edit Profile &rarr; Private account)
+              </li>
               <li>
                 Turn footage sharing off (Settings &rarr; Improve Detection)
               </li>
@@ -497,8 +522,19 @@ export default function PrivacyPage() {
             <p className="text-foreground-muted leading-relaxed mb-4">
               BumpSetCut is not intended for users under 13 years of age. We do
               not knowingly collect personal information from children under 13.
-              If we learn we have collected information from a child under 13, we
-              will delete it immediately.
+              If the birthday given for an account is under 13, we close the
+              account at once: nobody else can see it and nothing can be added to
+              it. It can be deleted right away in the App, and otherwise we
+              delete it and everything in it after 7 days. If the birthday was a
+              mistake, email{" "}
+              <a
+                href="mailto:support@bumpsetcut.com"
+                className="text-primary hover:text-primary-dark underline"
+              >
+                support@bumpsetcut.com
+              </a>{" "}
+              within those 7 days. If we learn in any other way that we have
+              collected information from a child under 13, we will delete it.
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               The App is rated 12+ due to social features and user-generated
