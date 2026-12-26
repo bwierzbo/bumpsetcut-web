@@ -1,6 +1,6 @@
 # Terms of Service for BumpSetCut
 
-**Last Updated:** February 18, 2026
+**Last Updated:** December 25, 2026
 
 Please read these Terms of Service ("Terms") carefully before using the BumpSetCut mobile application (the "App"). These Terms govern your access to and use of the App.
 
@@ -173,9 +173,9 @@ You can report content that violates our Terms or Community Guidelines:
 
 We review reports and may take the following actions:
 - **Warning:** First-time minor violations
-- **Content Removal:** Delete violating content
-- **Account Suspension:** Temporary restriction (7-30 days)
-- **Account Ban:** Permanent removal for severe or repeated violations
+- **Content Removal:** Delete violating content, which can't be restored
+- **Account Suspension:** Temporary restriction (1-30 days)
+- **Account Ban:** Permanent loss of the social features for severe or repeated violations
 
 ### 7.3 Appeals
 

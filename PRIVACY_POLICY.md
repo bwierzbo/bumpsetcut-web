@@ -126,7 +126,7 @@ If BumpSetCut is involved in a merger, acquisition, or sale of assets, your info
 We retain your information for as long as necessary to provide our services:
 
 - **Active Accounts:** Data retained while your account is active
-- **Deleted Accounts:** Personal data deleted within 30 days of account deletion
+- **Deleted Accounts:** Personal data deleted within 30 days of account deletion, except the code kept for a banned email address (section 12)
 - **Footage Shared for Training:** Kept until you delete your account or ask us to delete it (section 1.4)
 - **Legal Obligations:** Some data may be retained longer if required by law
 - **Aggregated Data:** Anonymized usage statistics may be retained indefinitely
@@ -222,6 +222,7 @@ To maintain a safe community, we:
 - Use automated detection for spam and inappropriate content
 - May access reported content to investigate violations
 - Keep a copy of what was reported, as it was at that moment, for our moderators only; it is deleted with the account it is about
+- If we ban an account, keep a scrambled code made from its email address, not the address itself, so that a new account with the same email is banned too; we keep the code after the account is deleted, and delete it if we take back the ban
 - Retain moderation records for policy enforcement
 
 Reported content and moderation actions are reviewed by our team and are subject to this Privacy Policy.

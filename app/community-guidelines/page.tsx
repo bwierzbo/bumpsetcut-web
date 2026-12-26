@@ -19,7 +19,7 @@ export default function CommunityGuidelinesPage() {
               Community Guidelines
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: October 4, 2026
+              Last Updated: December 25, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               BumpSetCut is a community built around the love of volleyball. Our
@@ -194,22 +194,26 @@ export default function CommunityGuidelinesPage() {
               </li>
               <li>
                 <strong>Content Removal:</strong> Violating content will be
-                removed from the community feed. You will be notified when
-                content is removed.
+                deleted. The app tells you what was deleted and why. Deleted
+                content can&apos;t be restored.
               </li>
               <li>
                 <strong>Temporary Suspension:</strong> Your account may be
-                temporarily restricted for 7 to 30 days for repeated or
-                moderate violations. During suspension, you can still access your
-                local videos but cannot post, comment, or interact with the
-                community.
+                restricted for 1 to 30 days, depending on severity. During a
+                suspension you can&apos;t post, comment, like, vote, follow,
+                send messages or edit your profile. Your posts stay up.
               </li>
               <li>
                 <strong>Permanent Ban:</strong> Severe violations or repeated
-                offenses after suspensions may result in permanent account
-                removal from the community.
+                offenses after suspensions may result in a ban. You can&apos;t
+                use the social features, and nobody else can see your profile or
+                posts.
               </li>
             </ul>
+            <p className="text-foreground-muted leading-relaxed mb-6">
+              We never say who reported you. Your own videos, the rally tools and
+              any plan you pay for keep working, even after a ban.
+            </p>
 
             {/* Appeals */}
             <h2 className="text-2xl font-bold text-secondary mt-10 mb-4">
@@ -244,8 +248,10 @@ export default function CommunityGuidelinesPage() {
                 days
               </li>
               <li>
-                Appeal decisions are final
+                If we made an error, we take back the warning, suspension or
+                ban. Deleted content can&apos;t be restored
               </li>
+              <li>Appeal decisions are final</li>
             </ul>
 
             {/* Closing */}

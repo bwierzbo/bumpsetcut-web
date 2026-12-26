@@ -400,7 +400,8 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <strong>Deleted Accounts:</strong> Personal data deleted within
-                30 days of account deletion
+                30 days of account deletion, except the code kept for a banned
+                email address (section 12)
               </li>
               <li>
                 <strong>Footage Shared for Training:</strong> Kept until you
@@ -675,6 +676,12 @@ export default function PrivacyPage() {
               <li>
                 Keep a copy of what was reported, as it was at that moment, for
                 our moderators only; it is deleted with the account it is about
+              </li>
+              <li>
+                If we ban an account, keep a scrambled code made from its email
+                address, not the address itself, so that a new account with the
+                same email is banned too; we keep the code after the account is
+                deleted, and delete it if we take back the ban
               </li>
               <li>Retain moderation records for policy enforcement</li>
             </ul>

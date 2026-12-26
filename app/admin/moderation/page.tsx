@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
 import { AdminHeader } from "../AdminHeader";
+import { LiftForm } from "./LiftForm";
 import { ReportForm } from "./ReportForm";
-import { closedReports, KINDS, openCases, REPORT_REASONS, REVIEW_HOURS, type Case, type Report } from "@/lib/reports";
+import {
+  ACCOUNT_ACTIONS,
+  closedReports,
+  KINDS,
+  openCases,
+  REPORT_REASONS,
+  REVIEW_HOURS,
+  standingActions,
+  type Action,
+  type Case,
+  type Report,
+} from "@/lib/reports";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -10,8 +22,27 @@ export const metadata: Metadata = { title: "Reports", robots: { index: false, fo
 const OUTCOMES: Record<string, string> = {
   dismissed: "No violation",
   reviewed: "Handled another way",
-  action_taken: "Deleted",
+  action_taken: "Acted on",
 };
+
+function day(date: string) {
+  return new Date(date).toLocaleDateString("en-US", { timeZone: "America/Denver", dateStyle: "medium" });
+}
+
+/** "7-day suspension", "warning", "deletion" or "ban". */
+function what(action: Pick<Action, "action_type" | "created_at" | "expires_at">) {
+  if (action.action_type === "account_suspended" && action.expires_at) {
+    const days = Math.round((Date.parse(action.expires_at) - Date.parse(action.created_at)) / 86_400_000);
+    return `${days}-day suspension`;
+  }
+  return { content_removed: "deletion", warning: "warning", account_banned: "ban" }[action.action_type] ?? action.action_type;
+}
+
+function outcome(report: Report) {
+  if (report.actions.length === 0) return OUTCOMES[report.status] ?? report.status;
+  const text = report.actions.map(what).join(" and ");
+  return text[0].toUpperCase() + text.slice(1);
+}
 
 function name(person: { username: string } | null) {
   return person ? `@${person.username}` : "a deleted account";
@@ -46,10 +77,18 @@ function CaseCard({ item, now }: { item: Case; now: number }) {
           {late && `, over the ${REVIEW_HOURS} hours we promise`}
         </span>
       </div>
-      {item.earlierRemovals > 0 && (
-        <p className="mt-1 text-sm text-foreground-muted">
-          We deleted something of theirs {item.earlierRemovals === 1 ? "once" : `${item.earlierRemovals} times`} before.
-        </p>
+      {item.history.length > 0 && (
+        <details className="mt-1 text-sm text-foreground-muted" open={item.history.length <= 3}>
+          <summary className="min-h-6 cursor-pointer">Earlier decisions about them: {item.history.length}</summary>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            {item.history.map((action) => (
+              <li key={action.id}>
+                {day(action.created_at)}: {what(action)}, {action.reason}
+                {action.lifted_at && " (taken back)"}
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       <div className="mt-4 space-y-3 rounded-xl bg-background p-4">
@@ -89,9 +128,12 @@ function CaseCard({ item, now }: { item: Case; now: number }) {
       <ReportForm
         id={first.id}
         kind={kind}
+        person={name(first.reported)}
         reasons={REPORT_REASONS}
+        accountActions={Object.fromEntries(Object.entries(ACCOUNT_ACTIONS).map(([key, { label }]) => [key, label]))}
         suggested={first.report_type}
         canRemove={item.exists && first.reported_type !== "user_profile"}
+        canAct={first.reported !== null && !item.history.some((a) => a.action_type === "account_banned" && !a.lifted_at)}
       />
     </li>
   );
@@ -101,14 +143,14 @@ function ClosedRow({ report }: { report: Report }) {
   return (
     <li className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-5 py-3 text-sm">
       <span className="min-w-0 break-words text-foreground">
-        <span className="font-semibold">{OUTCOMES[report.status] ?? report.status}</span>: {KINDS[report.reported_type] ?? report.reported_type} by{" "}
+        <span className="font-semibold">{outcome(report)}</span>: {KINDS[report.reported_type] ?? report.reported_type} by{" "}
         {name(report.reported)}
         {report.case?.content?.text && <span className="text-foreground-muted"> “{report.case.content.text.slice(0, 80)}”</span>}
         {report.case?.note && <span className="block text-foreground-muted">Note: {report.case.note}</span>}
       </span>
       {report.reviewed_at && (
         <time dateTime={report.reviewed_at} className="text-foreground-muted">
-          {new Date(report.reviewed_at).toLocaleDateString("en-US", { timeZone: "America/Denver", dateStyle: "medium" })}
+          {day(report.reviewed_at)}
         </time>
       )}
     </li>
@@ -117,7 +159,7 @@ function ClosedRow({ report }: { report: Report }) {
 
 export default async function ModerationPage() {
   // A failed read shows Next's error page, never an empty list.
-  const [{ cases, total }, closed] = await Promise.all([openCases(), closedReports()]);
+  const [{ cases, total }, closed, standing] = await Promise.all([openCases(), closedReports(), standingActions()]);
   const shown = cases.reduce((n, item) => n + item.reports.length, 0);
   // eslint-disable-next-line react-hooks/purity -- rendered per request on the server
   const now = Date.now();
@@ -142,6 +184,29 @@ export default async function ModerationPage() {
             <CaseCard key={item.first.id} item={item} now={now} />
           ))}
         </ul>
+
+        {standing.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-lg font-bold text-foreground">Warned, suspended and banned</h2>
+            <p className="mb-3 mt-1 text-sm text-foreground-muted">
+              If an appeal is right, take the decision back here. What was deleted can&apos;t be restored.
+            </p>
+            <ul className="divide-y divide-border rounded-2xl border border-border bg-white">
+              {standing.map((action) => (
+                <li key={action.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-sm">
+                  <span className="min-w-0 break-words text-foreground">
+                    <span className="font-semibold">{name(action.person)}</span>: {what(action)}, {action.reason}
+                    <span className="block text-foreground-muted">
+                      {day(action.created_at)}
+                      {action.expires_at && `, ends ${day(action.expires_at)}`}
+                    </span>
+                  </span>
+                  <LiftForm id={action.id} what={`${what(action)} of ${name(action.person)}`} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {closed.length > 0 && (
           <section className="mt-10">

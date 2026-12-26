@@ -1,7 +1,7 @@
 # BumpSetCut Community Guidelines
 
 **Effective Date:** February 11, 2025
-**Last Updated:** February 11, 2025
+**Last Updated:** December 25, 2026
 
 ---
 
@@ -160,9 +160,12 @@ Depending on severity and history, we may:
 
 - **Remove content** - Delete posts, comments, or highlights
 - **Issue warning** - First-time or minor violations
-- **Temporary suspension** - 1-30 days, depending on severity
-- **Permanent ban** - Serious or repeated violations
-- **Report to authorities** - Illegal content (CSAM, threats, etc.)
+- **Temporary suspension** - 1-30 days, depending on severity. You can't post, comment, like, vote, follow, send messages or edit your profile; your posts stay up
+- **Permanent ban** - Serious or repeated violations. You can't use the social features, and nobody else can see your profile or posts
+
+The app tells you what we did and why. We never say who reported you. Your own videos, the rally tools and any plan you pay for keep working, even after a ban.
+
+We also report illegal content (CSAM, threats, etc.) to the authorities.
 
 ---
 
@@ -172,7 +175,7 @@ Depending on severity and history, we may:
 
 If you believe we made a mistake:
 
-1. **Email us** at appeals@bumpsetcut.com within **14 days**
+1. **Email us** at support@bumpsetcut.com within **30 days**, with "Appeal" in the subject line
 2. **Include:**
    - Your username
    - The content or action in question
@@ -181,8 +184,8 @@ If you believe we made a mistake:
 
 ### Appeal Process
 
-- Appeals are reviewed by a different moderator
-- We may reinstate content or restore accounts if we made an error
+- We review the decision again
+- If we made an error, we take back the warning, suspension or ban. Deleted content can't be restored
 - Decisions on appeals are final
 - Repeated frivolous appeals may result in further action
 
@@ -309,7 +312,7 @@ Repeated unwanted contact, personal attacks, threats, or targeted negative behav
 
 ### Can I appeal a suspension?
 
-Yes. Email appeals@bumpsetcut.com within 14 days with your case.
+Yes. Email support@bumpsetcut.com within 30 days with your case.
 
 ### What if I see illegal content?
 
@@ -330,7 +333,7 @@ Email: community@bumpsetcut.com
 Email: safety@bumpsetcut.com
 
 **Appeal a moderation decision:**
-Email: appeals@bumpsetcut.com
+Email: support@bumpsetcut.com
 
 **General support:**
 Email: support@bumpsetcut.com
