@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AdminHeader } from "../AdminHeader";
-import { LiftForm } from "./LiftForm";
+import { LiftEmailForm, LiftForm } from "./LiftForm";
 import { ReportForm } from "./ReportForm";
 import {
   ACCOUNT_ACTIONS,
@@ -185,28 +185,28 @@ export default async function ModerationPage() {
           ))}
         </ul>
 
-        {standing.length > 0 && (
-          <section className="mt-10">
-            <h2 className="text-lg font-bold text-foreground">Warned, suspended and banned</h2>
-            <p className="mb-3 mt-1 text-sm text-foreground-muted">
-              If an appeal is right, take the decision back here. What was deleted can&apos;t be restored.
-            </p>
-            <ul className="divide-y divide-border rounded-2xl border border-border bg-white">
-              {standing.map((action) => (
-                <li key={action.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-sm">
-                  <span className="min-w-0 break-words text-foreground">
-                    <span className="font-semibold">{name(action.person)}</span>: {what(action)}, {action.reason}
-                    <span className="block text-foreground-muted">
-                      {day(action.created_at)}
-                      {action.expires_at && `, ${new Date(action.expires_at) > new Date() ? "ends" : "ended"} ${day(action.expires_at)}`}
-                    </span>
+        <section className="mt-10">
+          <h2 className="text-lg font-bold text-foreground">Warned, suspended and banned</h2>
+          <p className="mb-3 mt-1 text-sm text-foreground-muted">
+            If an appeal is right, take the decision back here. What was deleted can&apos;t be restored.
+          </p>
+          {standing.length === 0 && <p className="text-sm text-foreground">Nobody right now.</p>}
+          <ul className="divide-y divide-border rounded-2xl border border-border bg-white empty:hidden">
+            {standing.map((action) => (
+              <li key={action.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-sm">
+                <span className="min-w-0 break-words text-foreground">
+                  <span className="font-semibold">{name(action.person)}</span>: {what(action)}, {action.reason}
+                  <span className="block text-foreground-muted">
+                    {day(action.created_at)}
+                    {action.expires_at && `, ${new Date(action.expires_at) > new Date() ? "ends" : "ended"} ${day(action.expires_at)}`}
                   </span>
-                  <LiftForm id={action.id} what={`${what(action)} of ${name(action.person)}`} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+                </span>
+                <LiftForm id={action.id} what={`${what(action)} of ${name(action.person)}`} />
+              </li>
+            ))}
+          </ul>
+          <LiftEmailForm />
+        </section>
 
         {closed.length > 0 && (
           <section className="mt-10">

@@ -12,7 +12,8 @@ no app account can read or write any of it.
 - **The account:** with either of the last two, someone can be warned, suspended (1, 7 or 30 days) or banned. The usual order is
   warning, 7 days, 30 days, ban; threats, sexual content and anything endangering a child can go straight to a ban. The app tells
   them the reason, never who reported. The database enforces it.
-- **Appeals** come to support@bumpsetcut.com within 30 days. "Take back" undoes a warning, suspension or ban, not a deletion.
+- **Appeals** come to support@bumpsetcut.com within 30 days. "Take back" undoes a warning, suspension or ban, not a
+  deletion. If the banned account is gone, use the address the person appeals from.
 - **Only the owner's own files** are ever opened or deleted (`ownFile()` in `lib/reports.ts`), because the addresses on a post
   come from the app of whoever posted it.
 - **Server actions** are public endpoints: each admin action starts with `requireAdmin()` (`lib/admin.ts`), because the

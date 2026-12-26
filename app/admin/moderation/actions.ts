@@ -12,6 +12,7 @@ const PROBLEMS: Record<string, string> = {
   REPORT_ALREADY_BANNED: "This person is already banned. Set the account to “Nothing more” and try again.",
   REPORT_NO_ACCOUNT: "Their account no longer exists.",
   ACTION_NOT_OPEN: "This was already taken back. Reload the page.",
+  EMAIL_NOT_BANNED: "That email address isn't banned. Check the spelling.",
 };
 
 function problem(err: unknown, otherwise: string): string {
@@ -61,4 +62,13 @@ export async function liftAction(_: string | null, form: FormData): Promise<stri
   if (error) return problem(new Error(error.message), "That didn't work. Try again.");
   revalidatePath("/admin/moderation");
   return null;
+}
+
+/** Takes back a ban whose account was deleted, by the email address it was made for. */
+export async function liftEmailBan(_: string | null, form: FormData): Promise<string | null> {
+  await requireAdmin();
+  const { error } = await supabaseAdmin.rpc("lift_email_ban", { p_email: String(form.get("email") ?? "") });
+  if (error) return problem(new Error(error.message), "That didn't work. Try again.");
+  revalidatePath("/admin/moderation");
+  return "Done. That address can be used again.";
 }
