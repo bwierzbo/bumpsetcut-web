@@ -323,6 +323,11 @@ export default function PrivacyPage() {
                 information, and who you follow and who follows you
               </li>
               <li>
+                If your account is public: anyone with the link to one of your
+                highlights, even without an account, can watch it on our website
+                with its caption and your username
+              </li>
+              <li>
                 If your account is private: those only to followers you accept
               </li>
               <li>Your comments, to anyone who can see the post</li>

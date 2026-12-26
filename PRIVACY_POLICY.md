@@ -97,6 +97,7 @@ The following information is visible to other users:
 - Your username, profile picture, bio and team
 - Your follower, following and post counts
 - If your account is public: the highlights you share, your player information, and who you follow and who follows you
+- If your account is public: anyone with the link to one of your highlights, even without an account, can watch it on our website with its caption and your username
 - If your account is private: those only to followers you accept
 - Your comments, to anyone who can see the post
 
