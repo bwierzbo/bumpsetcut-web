@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { AdminHeader } from "../AdminHeader";
+import { AdminPage } from "../AdminPage";
 import Dashboard from "./Dashboard";
 import { testPlan } from "@/lib/testDashboard";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export const metadata: Metadata = { title: "Test dashboard", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Tests", robots: { index: false, follow: false } };
 
 export default async function TestsPage() {
   const plan = await testPlan();
   return (
-    <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-5xl px-6 pt-10">
-        <AdminHeader current="/admin/tests" />
-      </div>
+    <AdminPage current="/admin/tests" title="Test plan" lead="What to check before a release, and how it went. Changes save as you make them.">
       <Dashboard plan={plan} />
-    </main>
+    </AdminPage>
   );
 }

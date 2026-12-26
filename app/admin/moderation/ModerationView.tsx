@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { AdminHeader } from "../AdminHeader";
+import { AdminPage, day, Empty } from "../AdminPage";
 import { DecisionForm } from "./DecisionForm";
-import { DoneMessages } from "./Done";
 import { LiftEmailForm, LiftForm } from "./LiftForm";
 import { KINDS, REPORT_REASONS, REVIEW_HOURS, SEEN_REASONS, type Action, type Case, type Report } from "@/lib/reports";
 
@@ -18,10 +17,6 @@ const LIFTED: Record<string, string> = {
   account_suspended: "They can post, write and follow again right away.",
   account_banned: "Their profile and posts show again, and they can use the app right away.",
 };
-
-function day(date: string) {
-  return new Date(date).toLocaleDateString("en-US", { timeZone: "America/Denver", dateStyle: "medium" });
-}
 
 /** "7-day suspension", "warning", "deletion" or "ban". */
 function what(action: Pick<Action, "action_type" | "created_at" | "expires_at">) {
@@ -277,15 +272,6 @@ function Closed({ reports }: { reports: Report[] }) {
   );
 }
 
-function Empty({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="mt-5 rounded-2xl border border-dashed border-border px-6 py-14 text-center">
-      <p className="text-lg font-bold text-foreground">{title}</p>
-      <p className="mx-auto mt-1 max-w-sm text-sm text-foreground-muted">{text}</p>
-    </div>
-  );
-}
-
 export function ModerationView({
   view,
   cases,
@@ -310,55 +296,51 @@ export function ModerationView({
   ];
 
   return (
-    <DoneMessages>
-      <main className="min-h-screen bg-background">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-          <AdminHeader current="/admin/moderation" />
-          <h1 className="display-sm text-4xl text-foreground sm:text-5xl">
-            {total === 0 ? "No reports are waiting" : `${total} report${total === 1 ? "" : "s"} to review`}
-          </h1>
-          {total > 0 && (
-            <p className="mt-2 text-foreground-muted">
-              We promise an answer within {REVIEW_HOURS} hours. The longest wait: {timeLeft(longest).toLowerCase()}.
-              {shown < total && ` ${shown} are shown: the urgent ones, then the longest waiting.`}
+    <AdminPage
+      current="/admin/moderation"
+      title={total === 0 ? "No reports are waiting" : `${total} report${total === 1 ? "" : "s"} to review`}
+      lead={
+        total > 0 && (
+          <>
+            We promise an answer within {REVIEW_HOURS} hours. The longest wait: {timeLeft(longest).toLowerCase()}.
+            {shown < total && ` ${shown} are shown: the urgent ones, then the longest waiting.`}
+          </>
+        )
+      }
+    >
+      <nav aria-label="Reports" className="mb-6 mt-6 flex gap-6 border-b border-border">
+        {tabs.map(([key, label]) => (
+          <Link
+            key={key}
+            href={key === "open" ? "/admin/moderation" : `/admin/moderation?view=${key}`}
+            aria-current={key === view ? "page" : undefined}
+            className={`-mb-px flex min-h-11 items-center border-b-2 text-sm font-semibold transition-colors ${
+              key === view ? "border-primary text-foreground" : "border-transparent text-foreground-muted hover:text-foreground"
+            }`}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+
+      {view === "open" &&
+        (cases.length === 0 ? (
+          <Empty title="You're all caught up" text="New reports are emailed to you within five minutes." />
+        ) : (
+          <>
+            <p className="mb-5 max-w-prose text-sm text-foreground">
+              <strong>If something looks illegal</strong>, such as sexual content involving a minor or a real threat, don&apos;t
+              delete or download it. Report it to the authorities first: deleting destroys the evidence.
             </p>
-          )}
-
-          <nav aria-label="Reports" className="mb-6 mt-6 flex gap-6 border-b border-border">
-            {tabs.map(([key, label]) => (
-              <Link
-                key={key}
-                href={key === "open" ? "/admin/moderation" : `/admin/moderation?view=${key}`}
-                aria-current={key === view ? "page" : undefined}
-                className={`-mb-px flex min-h-11 items-center border-b-2 text-sm font-semibold transition-colors ${
-                  key === view ? "border-primary text-foreground" : "border-transparent text-foreground-muted hover:text-foreground"
-                }`}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-
-          {view === "open" &&
-            (cases.length === 0 ? (
-              <Empty title="You're all caught up" text="New reports are emailed to you within five minutes." />
-            ) : (
-              <>
-                <p className="mb-5 max-w-prose text-sm text-foreground">
-                  <strong>If something looks illegal</strong>, such as sexual content involving a minor or a real threat, don&apos;t
-                  delete or download it. Report it to the authorities first: deleting destroys the evidence.
-                </p>
-                <ul className="space-y-6">
-                  {cases.map((item) => (
-                    <CaseCard key={item.first.id} item={item} now={now} />
-                  ))}
-                </ul>
-              </>
-            ))}
-          {view === "decisions" && <Decisions standing={standing} now={now} />}
-          {view === "closed" && <Closed reports={closed} />}
-        </div>
-      </main>
-    </DoneMessages>
+            <ul className="space-y-6">
+              {cases.map((item) => (
+                <CaseCard key={item.first.id} item={item} now={now} />
+              ))}
+            </ul>
+          </>
+        ))}
+      {view === "decisions" && <Decisions standing={standing} now={now} />}
+      {view === "closed" && <Closed reports={closed} />}
+    </AdminPage>
   );
 }

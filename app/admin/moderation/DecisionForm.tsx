@@ -2,8 +2,9 @@
 
 import { startTransition, useActionState, useState, type ReactNode } from "react";
 import { closeReport } from "./actions";
-import { BUTTON, ConfirmDialog, DANGER, QUIET } from "./ConfirmDialog";
-import { useDone } from "./Done";
+import { ConfirmDialog } from "../ConfirmDialog";
+import { useDone } from "../Done";
+import { BUTTON, DANGER, QUIET } from "../styles";
 
 const FIELD =
   "mt-1.5 w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base text-foreground outline-none focus:border-primary";

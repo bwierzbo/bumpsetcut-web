@@ -1,55 +1,39 @@
+import type { Metadata } from "next";
 import { login } from "../auth";
+import { SignInButton } from "./SignInButton";
 
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Admin sign-in", robots: { index: false, follow: false } };
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string; next?: string }>;
-}) {
+const FIELD =
+  "mt-1.5 w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base font-normal text-foreground outline-none focus:border-primary";
+
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string; next?: string }> }) {
   const { error, next } = await searchParams;
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background px-4">
-      <form
-        action={login}
-        className="w-full max-w-sm rounded-2xl border border-border bg-white p-8 shadow-sm"
-      >
-        <div className="mb-6 text-center">
-          <h1 className="text-xl font-bold text-foreground">BumpSetCut Admin</h1>
-        </div>
-
-        {error && (
-          <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-center text-sm text-red-600">
-            Incorrect username or password.
-          </p>
-        )}
-
-        <input type="hidden" name="next" value={next ?? ""} />
-        <div className="space-y-3">
-          <input
-            name="username"
-            placeholder="Username"
-            autoComplete="username"
-            autoFocus
-            className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-foreground outline-none focus:border-primary"
-          />
-          <input
-            name="password"
-            type="password"
-            placeholder="Password"
-            autoComplete="current-password"
-            className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-foreground outline-none focus:border-primary"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="mt-6 w-full rounded-lg bg-primary py-2.5 font-semibold text-white transition hover:bg-primary-dark"
-        >
-          Sign in
-        </button>
-      </form>
+    <main className="flex min-h-screen items-center justify-center bg-secondary px-4 py-10">
+      <div className="w-full max-w-sm">
+        <h1 className="display-sm text-4xl text-white">BumpSetCut admin</h1>
+        <p className="mt-2 text-white/70">Reports, training clips and tests.</p>
+        <form action={login} className="mt-6 rounded-2xl bg-white p-6">
+          {error && (
+            <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-800">
+              That username and password don&apos;t match. Try again.
+            </p>
+          )}
+          <input type="hidden" name="next" value={next ?? ""} />
+          <label className="block text-sm font-semibold text-foreground">
+            Username
+            <input name="username" required autoComplete="username" autoCapitalize="none" autoFocus className={FIELD} />
+          </label>
+          <label className="mt-4 block text-sm font-semibold text-foreground">
+            Password
+            <input name="password" type="password" required autoComplete="current-password" className={FIELD} />
+          </label>
+          <SignInButton />
+        </form>
+      </div>
     </main>
   );
 }

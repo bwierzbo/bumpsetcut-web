@@ -2,8 +2,9 @@
 
 import { startTransition, useActionState, useState } from "react";
 import { liftAction, liftEmailBan } from "./actions";
-import { ConfirmDialog, QUIET } from "./ConfirmDialog";
-import { useDone } from "./Done";
+import { ConfirmDialog } from "../ConfirmDialog";
+import { useDone } from "../Done";
+import { QUIET } from "../styles";
 
 export function LiftForm({ id, what, effect }: { id: string; what: string; effect: string }) {
   const done = useDone();

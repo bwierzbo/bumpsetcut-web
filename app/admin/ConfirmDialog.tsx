@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-
-export const BUTTON =
-  "inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors disabled:opacity-50";
-export const QUIET = `${BUTTON} border border-border bg-white text-foreground hover:border-foreground-muted`;
-export const DANGER = `${BUTTON} bg-red-700 text-white hover:bg-red-800`;
+import { DANGER, QUIET } from "./styles";
 
 /** Asks before something that reaches a person. Escape and Cancel both close it. */
 export function ConfirmDialog({

@@ -1,29 +1,46 @@
 "use client";
 
+import { startTransition, useActionState, useState } from "react";
+import { ConfirmDialog } from "../ConfirmDialog";
+import { useDone } from "../Done";
 import { deleteContribution } from "./actions";
+import { QUIET } from "../styles";
 
-// Small client wrapper so we can confirm before firing the (server-side) delete.
-export function DeleteButton({ id }: { id: string }) {
+export function DeleteButton({ id, what }: { id: string; what: string }) {
+  const done = useDone();
+  const [asking, setAsking] = useState(false);
+  const [problem, act, busy] = useActionState(async (before: string | null, form: FormData) => {
+    const wrong = await deleteContribution(before, form);
+    if (!wrong) done(`Deleted ${what}.`);
+    return wrong;
+  }, null);
+
   return (
-    <form
-      action={deleteContribution}
-      onSubmit={(e) => {
-        if (
-          !confirm(
-            "Delete this contribution and its frames from Supabase? This can't be undone — download the zip first."
-          )
-        ) {
-          e.preventDefault();
-        }
-      }}
-    >
-      <input type="hidden" name="id" value={id} />
-      <button
-        type="submit"
-        className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-semibold text-red-600 transition hover:bg-red-50"
-      >
-        Delete
+    <>
+      <button type="button" disabled={busy} onClick={() => setAsking(true)} aria-label={`Delete ${what}`} className={QUIET}>
+        {busy ? "Deleting" : "Delete"}
       </button>
-    </form>
+      {problem && (
+        <p role="alert" className="basis-full text-sm text-red-700">
+          {problem}
+        </p>
+      )}
+      {asking && (
+        <ConfirmDialog
+          title={`Delete ${what}?`}
+          action="Delete for good"
+          onClose={() => setAsking(false)}
+          onConfirm={() => {
+            const form = new FormData();
+            form.set("id", id);
+            startTransition(() => act(form));
+          }}
+        >
+          <p className="mt-3 text-sm text-foreground-muted">
+            This can&apos;t be undone. Download them first if you still need them for training.
+          </p>
+        </ConfirmDialog>
+      )}
+    </>
   );
 }

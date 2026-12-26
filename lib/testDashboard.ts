@@ -37,6 +37,7 @@ export async function testPlan() {
   return {
     sections: sections.data as TestSection[],
     subsections: subsections.data as TestSubsection[],
-    items: items.data as TestItem[],
+    // 2.10 after 2.9, and the same order after every change.
+    items: (items.data as TestItem[]).sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true })),
   };
 }
