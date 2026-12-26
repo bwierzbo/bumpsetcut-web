@@ -123,13 +123,21 @@ async function existing(reports: Report[]): Promise<Set<string>> {
 
 /** Open reports, one entry per reported thing: urgent ones first, then the longest waiting. */
 export async function openCases(): Promise<{ cases: Case[]; total: number }> {
-  const answer = await supabaseAdmin
-    .from("content_reports")
-    .select(COLUMNS, { count: "exact" })
-    .eq("status", "pending")
-    .order("created_at")
-    .limit(100);
-  const reports = must(answer) as unknown as Report[];
+  const waiting = () =>
+    supabaseAdmin
+      .from("content_reports")
+      .select("reported_id", { count: "exact" })
+      .eq("status", "pending")
+      .order("created_at")
+      .limit(50);
+  // Urgent ones are asked for on their own, so a long queue can't hide them.
+  const [oldest, urgent] = await Promise.all([waiting(), waiting().in("report_type", URGENT_REASONS)]);
+  const things = [...new Set([...must(urgent), ...must(oldest)].map((r) => r.reported_id as string))];
+  const total = oldest.count ?? things.length;
+  if (things.length === 0) return { cases: [], total };
+  const reports = must(
+    await supabaseAdmin.from("content_reports").select(COLUMNS).eq("status", "pending").in("reported_id", things).order("created_at")
+  ) as unknown as Report[];
 
   const groups = new Map<string, Report[]>();
   for (const report of reports) {
@@ -163,7 +171,7 @@ export async function openCases(): Promise<{ cases: Case[]; total: number }> {
     })
   );
   cases.sort((a, b) => Number(b.urgent) - Number(a.urgent));
-  return { cases, total: answer.count ?? reports.length };
+  return { cases, total };
 }
 
 export async function closedReports(): Promise<Report[]> {

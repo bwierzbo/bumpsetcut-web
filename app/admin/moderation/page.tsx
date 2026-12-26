@@ -129,7 +129,7 @@ export default async function ModerationPage() {
         <h1 className="text-2xl font-bold tracking-tight text-foreground">Reports</h1>
         <p className="mt-1 text-sm text-foreground-muted">
           {total === 0 ? "Nothing is waiting." : `${total} open report${total === 1 ? "" : "s"}.`}
-          {shown < total && ` The oldest ${shown} are shown.`}
+          {shown < total && ` ${shown} are shown: the urgent ones, then the longest waiting.`}
         </p>
         {cases.length > 0 && (
           <p className="mt-4 rounded-xl border border-border bg-white p-4 text-sm text-foreground">
