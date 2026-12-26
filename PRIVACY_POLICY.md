@@ -1,6 +1,6 @@
 # Privacy Policy for BumpSetCut
 
-**Last Updated:** November 28, 2026
+**Last Updated:** December 25, 2026
 
 BumpSetCut ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App").
 
@@ -15,8 +15,9 @@ When you use BumpSetCut, you may provide us with the following information:
 - **Account Information:** Email address, username, display name, and profile picture (via Apple Sign-In)
 - **User-Generated Content:** Videos you upload, rally highlights you share, comments, captions, and other content you create
 - **Profile Information:** Bio, profile customization, and preferences
+- **Your Age Group:** When you use an account we ask for your birthday. We work out your age group from it (under 13, 13 to 17, or 18 and over) and do not keep the date. If you are 13 to 17 we also keep the first day of the month after your 18th birthday, so the App knows when you become an adult. Nobody else sees your age group.
 - **Communication Data:** Messages sent through the app, support requests, and feedback
-- **Footage for Training (on unless you turn it off):** Clips of the rallies the App finds in the videos you process, with what the detector saw in them, are sent to us to improve detection. Section 1.4 says exactly what is sent and how to turn it off.
+- **Footage for Training (only if you say yes):** Clips of the rallies the App finds in the videos you process, with what the detector saw in them, sent to us to improve detection. Section 1.4 says exactly what is sent and how to turn it off.
 
 ### 1.2 Automatically Collected Information
 
@@ -34,7 +35,7 @@ When you use the App, we automatically collect certain information:
 
 ### 1.4 Footage Shared to Improve Rally Detection
 
-**Footage sharing is on unless you turn it off. In the European Economic Area and the United Kingdom it is off until you say yes.** The first-run tutorial tells you this and lets you choose there. You can turn it off or back on at any time in Settings → Improve Detection → Contribute Training Clips.
+**Footage sharing is off until you say yes.** The first-run tutorial asks you. You can turn it on or off at any time in Settings → Improve Detection → Contribute Training Clips. Before December 2026, test versions of the App turned it on by default outside the European Economic Area and the United Kingdom; if yours did, it stays on until you turn it off there.
 
 While it is on, after the App processes a video it sends us:
 
@@ -45,7 +46,7 @@ While it is on, after the App processes a video it sends us:
 
 How this works:
 
-- Clips are sent on Wi-Fi only, never on cellular data, and only while you are signed in to an account. They are tied to your account.
+- Clips are sent on Wi-Fi only, never on cellular data, and only while you are signed in to an account and have given your birthday, and never from an account under 13. They are tied to your account.
 - We use them only to train and test the App's rally and ball detection. People on our team watch the clips to label them.
 - They are never posted, never shown to other users, never sold, and never used for advertising. They are kept in private storage with our backend provider (Supabase).
 - Clips show whoever is in your video. If the people you record would not want that, turn sharing off.
@@ -57,7 +58,7 @@ How this works:
 We use the collected information for the following purposes:
 
 ### 2.1 Core Functionality
-- Process videos to detect and extract volleyball rallies using on-device machine learning (CoreML). **Rally detection runs entirely on your device — finding your rallies never needs your video to leave it.** Separately, unless you turn footage sharing off, clips of the rallies it found are sent to us afterward to improve detection (section 1.4).
+- Process videos to detect and extract volleyball rallies using machine learning. **Rally detection runs entirely on your device — finding your rallies never needs your video to leave it.** Separately, only if you turn footage sharing on, clips of the rallies it found are sent to us afterward to improve detection (section 1.4).
 - Store and organize your video library
 - Enable social features (sharing highlights, comments, likes, follows)
 - Provide personalized feeds based on your follows and preferences
@@ -85,6 +86,7 @@ We use the collected information for the following purposes:
 - Investigate violations of Terms of Service
 - Prevent spam, harassment, and inappropriate content
 - Maintain a safe community environment
+- Use your age group to start accounts of people under 18 as private, and to allow direct messages only between people who told us they are 18 or over
 
 ## 3. How We Share Your Information
 
@@ -92,11 +94,13 @@ We do not sell your personal information. We share your information only in the 
 
 ### 3.1 Public Information
 The following information is visible to other users:
-- Your username and display name
-- Profile picture and bio
-- Public rally highlights you share
-- Comments and likes on public content
-- Follower/following relationships
+- Your username, profile picture, bio and team
+- Your follower, following and post counts
+- If your account is public: the highlights you share, your player information, and who you follow and who follows you
+- If your account is private: those only to followers you accept
+- Your comments, to anyone who can see the post
+
+A post's location is stored rounded to about a kilometer. A video already open or copied as a link stays reachable by that link until the post is deleted.
 
 ### 3.2 Service Providers
 We share information with trusted third-party service providers:
@@ -156,7 +160,7 @@ Depending on your location, you may have the following rights:
 
 ### 6.3 Control and Opt-Out
 - Block users to control who sees your content
-- Make your profile private
+- Make your account private (Edit Profile → Private account)
 - Turn footage sharing off (Settings → Improve Detection)
 - Opt out of analytics (via iOS Settings)
 - Control notification preferences
@@ -169,7 +173,7 @@ To exercise these rights, contact us at privacy@bumpsetcut.com or use in-app set
 
 ## 7. Children's Privacy
 
-BumpSetCut is not intended for users under 13 years of age. We do not knowingly collect personal information from children under 13. If we learn we have collected information from a child under 13, we will delete it immediately.
+BumpSetCut is not intended for users under 13 years of age. We do not knowingly collect personal information from children under 13. If the birthday given for an account is under 13, we close the account at once: nobody else can see it and nothing can be added to it. It can be deleted right away in the App, and otherwise we delete it and everything in it after 7 days. If the birthday was a mistake, email support@bumpsetcut.com within those 7 days. If we learn in any other way that we have collected information from a child under 13, we will delete it.
 
 The App is rated 12+ due to social features and user-generated content.
 
@@ -256,7 +260,8 @@ If you have questions about this Privacy Policy or our privacy practices, please
 ✅ **What We Collect:** Account info, videos, usage data, social interactions
 ✅ **How We Use It:** Rally detection, social features, service improvement
 ✅ **Who Sees It:** Public highlights visible to others, backend secured with RLS
-✅ **Your Control:** Delete account, block users, export data
+✅ **Footage for Training:** Clips of your processed rallies are shared with us to improve detection only if you say yes (section 1.4)
+✅ **Your Control:** Delete account, block users, turn footage sharing off, export data
 ✅ **Security:** Encrypted storage, Apple authentication, regular audits
 ✅ **Your Rights:** Access, delete, correct, and export your data
 
