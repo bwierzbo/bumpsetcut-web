@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { TestItem, TestSection, TestSubsection } from "@/lib/testDashboard";
 import { useDone } from "../Done";
 import { saveTestItem } from "./actions";
@@ -147,14 +147,24 @@ export default function Dashboard({
   const [kind, setKind] = useState("");
   const [open, setOpen] = useState<Set<string>>(new Set());
 
+  // Each test's saves go one at a time. What shows is what the server has plus
+  // the changes still waiting, so a failed save never undoes a newer one.
+  const lines = useRef(new Map<string, { onServer: TestItem; waiting: Changes[]; last: Promise<boolean> }>());
+
   const save: Save = async (item, changes) => {
-    const put = (values: Changes) => setItems((all) => all.map((one) => (one.id === item.id ? { ...one, ...values } : one)));
-    put(changes);
-    const saved = await saveTestItem(item.id, { ...changes, updated_at: new Date().toISOString() }).catch(() => false);
-    if (!saved) {
-      // Back to what the server still has, or the page would show a result nobody saved.
-      put(Object.fromEntries(Object.keys(changes).map((key) => [key, item[key as keyof Changes]])));
-    }
+    const line = lines.current.get(item.id) ?? { onServer: item, waiting: [], last: Promise.resolve(true) };
+    lines.current.set(item.id, line);
+    const show = () => {
+      const now: TestItem = Object.assign({}, line.onServer, ...line.waiting);
+      setItems((all) => all.map((one) => (one.id === item.id ? now : one)));
+    };
+    line.waiting.push(changes);
+    show();
+    line.last = line.last.then(() => saveTestItem(item.id, { ...changes, updated_at: new Date().toISOString() }).catch(() => false));
+    const saved = await line.last;
+    line.waiting.shift();
+    if (saved) line.onServer = { ...line.onServer, ...changes };
+    show();
     say(saved ? `Saved ${item.id}${changes.status ? `: ${nameOf(changes.status).toLowerCase()}` : ""}.` : `${item.id} wasn't saved. Try again.`);
     return saved;
   };
