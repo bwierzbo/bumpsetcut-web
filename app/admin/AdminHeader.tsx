@@ -9,14 +9,14 @@ const PAGES = [
 
 export function AdminHeader({ current }: { current: string }) {
   return (
-    <nav className="mb-8 flex items-center justify-between gap-4" aria-label="Admin">
-      <div className="flex gap-1">
+    <nav className="mb-8 flex items-center justify-between gap-2" aria-label="Admin">
+      <div className="flex sm:gap-1">
         {PAGES.map((page) => (
           <Link
             key={page.href}
             href={page.href}
             aria-current={page.href === current ? "page" : undefined}
-            className={`rounded-lg px-3 py-2.5 text-sm font-semibold transition ${
+            className={`flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 text-sm sm:px-3 font-semibold transition ${
               page.href === current ? "bg-secondary text-white" : "text-foreground-muted hover:text-foreground"
             }`}
           >
@@ -27,7 +27,7 @@ export function AdminHeader({ current }: { current: string }) {
       <form action={logout}>
         <button
           type="submit"
-          className="rounded-lg border border-border bg-white px-3 py-2.5 text-sm font-medium text-foreground-muted transition hover:text-foreground"
+          className="min-h-11 whitespace-nowrap rounded-lg border border-border bg-white px-2.5 text-sm sm:px-3 font-medium text-foreground-muted transition hover:text-foreground"
         >
           Sign out
         </button>
