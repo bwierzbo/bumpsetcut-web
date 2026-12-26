@@ -1,13 +1,15 @@
 "use server";
 
+import { requireAdmin } from "@/lib/admin";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { revalidatePath } from "next/cache";
 import { contributionFiles } from "@/lib/flywheel";
 
 // Delete a contribution: remove its frames and clips from the private bucket, then the
 // row. Called from the admin dashboard after the zip has been downloaded.
-// Runs server-side with the service-role key; the route is Basic-auth gated.
+// Runs server-side with the service-role key; requireAdmin() checks the caller.
 export async function deleteContribution(formData: FormData) {
+  await requireAdmin();
   const id = String(formData.get("id") ?? "");
   if (!id) return;
 

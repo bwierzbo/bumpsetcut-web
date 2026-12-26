@@ -221,6 +221,7 @@ To maintain a safe community, we:
 - Review content reports submitted by users
 - Use automated detection for spam and inappropriate content
 - May access reported content to investigate violations
+- Keep a copy of what was reported, as it was at that moment, for our moderators only; it is deleted with the account it is about
 - Retain moderation records for policy enforcement
 
 Reported content and moderation actions are reviewed by our team and are subject to this Privacy Policy.

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 
-// Cookie-session gate for the flywheel admin dashboard and the zip-download
-// route. Unauthenticated requests are redirected to the login page. (The webhook
-// route /api/flywheel/notify is intentionally NOT matched — it's protected by a
-// shared secret header, since Supabase calls it.)
+// Cookie-session gate for the admin pages and the zip-download route.
+// Unauthenticated requests go to the login page. The two notify routes are
+// intentionally NOT matched, since the database calls them: /api/flywheel/notify
+// checks a shared secret, /api/reports/notify takes no input and tells nothing.
 export function middleware(req: NextRequest) {
   const token = process.env.ADMIN_SESSION_TOKEN;
   const session = req.cookies.get("admin_session")?.value;
@@ -11,12 +11,12 @@ export function middleware(req: NextRequest) {
   if (!token || session !== token) {
     const url = req.nextUrl.clone();
     url.pathname = "/admin/login";
-    url.search = "";
+    url.search = `?next=${encodeURIComponent(req.nextUrl.pathname)}`;
     return NextResponse.redirect(url);
   }
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin/flywheel", "/admin/flywheel/:path*", "/api/flywheel/download/:path*"],
+  matcher: ["/admin/moderation", "/admin/moderation/:path*", "/admin/flywheel", "/admin/flywheel/:path*", "/api/flywheel/download/:path*"],
 };
