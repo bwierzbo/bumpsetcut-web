@@ -1,37 +1,8 @@
 "use client";
 
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
-import { supabase } from "@/lib/supabase";
-
-// ── Types ────────────────────────────────────────────────────────────────────
-
-interface TestSection {
-  id: string;
-  name: string;
-  sort_order: number;
-}
-
-interface TestSubsection {
-  id: string;
-  section_id: string;
-  name: string;
-  sort_order: number;
-}
-
-interface TestItem {
-  id: string;
-  subsection_id: string;
-  description: string;
-  status: "pending" | "passed" | "failed" | "skipped" | "blocked";
-  priority: "critical" | "high" | "medium" | "low";
-  automated: boolean;
-  automation_file: string | null;
-  notes: string | null;
-  updated_by: string | null;
-  updated_at: string;
-  device: string | null;
-  date_tested: string | null;
-}
+import type { TestItem, TestSection, TestSubsection } from "@/lib/testDashboard";
+import { saveTestItem } from "./actions";
 
 type Status = TestItem["status"];
 type StatusFilter = "all" | Status;
@@ -60,11 +31,15 @@ const DEVICES = ["", "Ben's iPhone 16 Pro Max", "Simulator"];
 
 // ── Component ────────────────────────────────────────────────────────────────
 
-export default function TestDashboard() {
-  const [sections, setSections] = useState<TestSection[]>([]);
-  const [subsections, setSubsections] = useState<TestSubsection[]>([]);
-  const [items, setItems] = useState<TestItem[]>([]);
-  const [loading, setLoading] = useState(true);
+interface Plan {
+  sections: TestSection[];
+  subsections: TestSubsection[];
+  items: TestItem[];
+}
+
+export default function TestDashboard({ plan }: { plan: Plan }) {
+  const { sections, subsections } = plan;
+  const [items, setItems] = useState(plan.items);
   const [darkMode, setDarkMode] = useState(false);
 
   const [search, setSearch] = useState("");
@@ -97,42 +72,6 @@ export default function TestDashboard() {
     });
   };
 
-  // ── Data fetching ──────────────────────────────────────────────────────────
-
-  useEffect(() => {
-    async function load() {
-      const [secRes, subRes, itemRes] = await Promise.all([
-        supabase.from("test_sections").select("*").order("sort_order"),
-        supabase.from("test_subsections").select("*").order("sort_order"),
-        supabase.from("test_items").select("*"),
-      ]);
-      if (secRes.data) setSections(secRes.data);
-      if (subRes.data) setSubsections(subRes.data);
-      if (itemRes.data) setItems(itemRes.data);
-      setLoading(false);
-    }
-    load();
-  }, []);
-
-  // ── Realtime ───────────────────────────────────────────────────────────────
-
-  useEffect(() => {
-    const channel = supabase
-      .channel("test_items_rt")
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "test_items" },
-        (payload) => {
-          const updated = payload.new as TestItem;
-          setItems((prev) =>
-            prev.map((item) => (item.id === updated.id ? updated : item))
-          );
-        }
-      )
-      .subscribe();
-    return () => { supabase.removeChannel(channel); };
-  }, []);
-
   // ── Toast ──────────────────────────────────────────────────────────────────
 
   const showToast = useCallback((msg: string, error = false) => {
@@ -145,7 +84,7 @@ export default function TestDashboard() {
 
   const updateField = useCallback(
     async (itemId: string, field: string, value: string | null) => {
-      const autoFields: Record<string, unknown> = {};
+      const autoFields: Record<string, string | null> = {};
       if (field === "status") {
         if (value && value !== "pending") {
           autoFields.updated_by = "Benjamin Wierzbanowski";
@@ -162,16 +101,13 @@ export default function TestDashboard() {
           item.id === itemId ? { ...item, [field]: value, ...autoFields } : item
         )
       );
-      const updateData: Record<string, unknown> = {
+      const updateData: Record<string, string | null> = {
         [field]: value,
         ...autoFields,
         updated_at: new Date().toISOString(),
       };
-      const { error } = await supabase
-        .from("test_items")
-        .update(updateData)
-        .eq("id", itemId);
-      if (error) {
+      const saved = await saveTestItem(itemId, updateData).catch(() => false);
+      if (!saved) {
         showToast(`Failed to save ${itemId}`, true);
       } else {
         showToast(`${itemId}: ${field} updated`);
@@ -283,16 +219,6 @@ export default function TestDashboard() {
     const total = all.length;
     const pct = total ? Math.round((passed / total) * 100) : 0;
     return { all, visible, passed, failed, total, pct };
-  }
-
-  // ── Loading ────────────────────────────────────────────────────────────────
-
-  if (loading) {
-    return (
-      <div className={`td${darkMode ? " dark" : " light"}`}>
-        <div className="td-loading">Loading test plan...</div>
-      </div>
-    );
   }
 
   // ── Render ─────────────────────────────────────────────────────────────────
@@ -512,15 +438,6 @@ export default function TestDashboard() {
           min-height: 100vh;
           font-size: 13px;
           transition: background 0.2s, color 0.2s;
-        }
-
-        .td-loading {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          height: 100vh;
-          color: var(--text2);
-          font-size: 16px;
         }
 
         /* ── Header ──────────────────────────────────────────────────── */

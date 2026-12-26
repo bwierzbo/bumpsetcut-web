@@ -32,8 +32,15 @@ export const getSharedRally = cache(async (id: string): Promise<SharedRally | nu
   if (error) throw new Error(`Could not read the post: ${error.message}`);
   if (!data?.author) return null;
 
-  const clips = (data.video_urls?.length ? data.video_urls : [data.mux_playback_id]).filter((url) =>
-    url.startsWith(clipFolder)
-  );
+  const paths = (data.video_urls?.length ? data.video_urls : [data.mux_playback_id])
+    .filter((url) => url.startsWith(clipFolder))
+    .map((url) => url.slice(clipFolder.length));
+  if (!paths.length) return null;
+
+  // The files are private. The visitor's own rights decide here too, and the
+  // addresses stop working after an hour.
+  const signed = await supabase.storage.from("videos").createSignedUrls(paths, 3600);
+  if (signed.error) throw new Error(`Could not open the videos: ${signed.error.message}`);
+  const clips = signed.data.filter((file) => !file.error && file.signedUrl).map((file) => file.signedUrl);
   return clips.length ? { username: data.author.username, caption: data.caption, clips } : null;
 });

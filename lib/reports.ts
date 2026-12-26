@@ -126,14 +126,17 @@ function ownFiles(addresses: (string | null | undefined)[], bucket: string, owne
 async function mediaOf(report: Report): Promise<string[]> {
   const content = report.case?.content;
   if (!content) return [];
-  const open = (bucket: string, paths: string[]) =>
-    paths.map((path) => supabaseAdmin.storage.from(bucket).getPublicUrl(path).data.publicUrl);
-  if (report.reported_type === "highlight") return open("videos", ownFiles(content.videos ?? [], "videos", content.owner));
-  if (report.reported_type === "user_profile") return open("avatars", ownFiles([content.avatar], "avatars", content.owner));
-  const clip = ownFile(content.clip, "message-media", content.owner);
-  if (!clip) return [];
-  const { data } = await supabaseAdmin.storage.from("message-media").createSignedUrl(clip, 3600);
-  return data ? [data.signedUrl] : [];
+  if (report.reported_type === "user_profile") {
+    const pictures = ownFiles([content.avatar], "avatars", content.owner);
+    return pictures.map((path) => supabaseAdmin.storage.from("avatars").getPublicUrl(path).data.publicUrl);
+  }
+  // Posted videos and message clips are private files.
+  const [bucket, addresses] =
+    report.reported_type === "highlight" ? ["videos", content.videos ?? []] : ["message-media", [content.clip]];
+  const files = ownFiles(addresses, bucket, content.owner);
+  if (!files.length) return [];
+  const { data } = await supabaseAdmin.storage.from(bucket).createSignedUrls(files, 3600);
+  return (data ?? []).filter((file) => !file.error && file.signedUrl).map((file) => file.signedUrl);
 }
 
 async function existing(reports: Report[]): Promise<Set<string>> {
