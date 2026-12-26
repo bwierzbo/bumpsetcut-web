@@ -18,5 +18,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/moderation", "/admin/moderation/:path*", "/admin/flywheel", "/admin/flywheel/:path*", "/api/flywheel/download/:path*"],
+  matcher: ["/admin/moderation", "/admin/moderation/:path*", "/admin/flywheel", "/admin/flywheel/:path*", "/admin/tests", "/admin/tests/:path*", "/api/flywheel/download/:path*"],
 };

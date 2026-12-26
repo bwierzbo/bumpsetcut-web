@@ -4,6 +4,7 @@ import { logout } from "./auth";
 const PAGES = [
   { href: "/admin/moderation", name: "Reports" },
   { href: "/admin/flywheel", name: "Training clips" },
+  { href: "/admin/tests", name: "Tests" },
 ];
 
 export function AdminHeader({ current }: { current: string }) {
