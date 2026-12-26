@@ -19,7 +19,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: November 28, 2026
+              Last Updated: December 25, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               Please read these Terms of Service (&quot;Terms&quot;) carefully
@@ -411,15 +411,16 @@ export default function TermsPage() {
                 <strong>Warning:</strong> First-time minor violations
               </li>
               <li>
-                <strong>Content Removal:</strong> Delete violating content
+                <strong>Content Removal:</strong> Delete violating content,
+                which can&apos;t be restored
               </li>
               <li>
-                <strong>Account Suspension:</strong> Temporary restriction (7-30
+                <strong>Account Suspension:</strong> Temporary restriction (1-30
                 days)
               </li>
               <li>
-                <strong>Account Ban:</strong> Permanent removal for severe or
-                repeated violations
+                <strong>Account Ban:</strong> Permanent loss of the social
+                features for severe or repeated violations
               </li>
             </ul>
 

@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "./supabaseAdmin";
 
 // Reports from the app, as /admin/moderation shows them. The tables and
-// close_report() are migration 065 in the app repo. Server only.
+// functions are migrations 065 and 066 in the app repo. Server only.
 
 export const REPORT_REASONS: Record<string, string> = {
   spam: "Spam",
@@ -16,6 +16,17 @@ export const REPORT_REASONS: Record<string, string> = {
 export const URGENT_REASONS = ["self_harm", "violence"];
 // What the Community Guidelines promise.
 export const REVIEW_HOURS = 24;
+
+// What can be decided about the account, besides its content.
+export const ACCOUNT_ACTIONS: Record<string, { label: string; action: string; days?: number }> = {
+  warning: { label: "Warn", action: "warning" },
+  suspend1: { label: "Suspend for 1 day", action: "suspension", days: 1 },
+  suspend7: { label: "Suspend for 7 days", action: "suspension", days: 7 },
+  suspend30: { label: "Suspend for 30 days", action: "suspension", days: 30 },
+  ban: { label: "Ban", action: "ban" },
+};
+// How long someone can object, as the Community Guidelines say.
+export const APPEAL_DAYS = 30;
 
 export const KINDS: Record<string, string> = {
   highlight: "Post",
@@ -50,7 +61,23 @@ export interface Report {
   reporter: { username: string } | null;
   reported: { username: string } | null;
   case: { content: ReportedContent | null; note: string | null } | null;
+  actions: { action_type: string; created_at: string; expires_at: string | null }[];
 }
+
+/** One decision about a person. */
+export interface Action {
+  id: string;
+  target_user_id: string;
+  action_type: string;
+  reason: string;
+  created_at: string;
+  expires_at: string | null;
+  lifted_at: string | null;
+  person: { username: string } | null;
+}
+
+const ACTION_COLUMNS = `id, target_user_id, action_type, reason, created_at, expires_at, lifted_at,
+  person:profiles!moderation_actions_target_user_id_fkey(username)`;
 
 /** Everything reported about one post, comment, message or profile. */
 export interface Case {
@@ -59,13 +86,14 @@ export interface Case {
   urgent: boolean;
   exists: boolean;
   media: string[];
-  earlierRemovals: number;
+  history: Action[];
 }
 
 const COLUMNS = `id, reported_type, reported_id, reported_user_id, report_type, description, status, created_at, reviewed_at,
   reporter:profiles!content_reports_reporter_id_fkey(username),
   reported:profiles!content_reports_reported_user_id_fkey(username),
-  case:report_cases(content, note)`;
+  case:report_cases(content, note),
+  actions:moderation_actions!moderation_actions_report_id_fkey(action_type, created_at, expires_at)`;
 
 function must<T>(result: { data: T | null; error: { message: string } | null }): T {
   if (result.error || result.data === null) throw new Error(result.error?.message ?? "no answer");
@@ -145,16 +173,16 @@ export async function openCases(): Promise<{ cases: Case[]; total: number }> {
     groups.set(key, [...(groups.get(key) ?? []), report]);
   }
   const people = [...new Set(reports.map((r) => r.reported_user_id).filter((id) => id !== null))];
-  const [found, removals] = await Promise.all([
+  const [found, actions] = await Promise.all([
     existing(reports),
     people.length === 0
       ? []
       : supabaseAdmin
           .from("moderation_actions")
-          .select("target_user_id")
-          .eq("action_type", "content_removed")
+          .select(ACTION_COLUMNS)
           .in("target_user_id", people)
-          .then((r) => must(r) as { target_user_id: string }[]),
+          .order("created_at", { ascending: false })
+          .then((r) => must(r) as unknown as Action[]),
   ]);
 
   const cases = await Promise.all(
@@ -166,7 +194,7 @@ export async function openCases(): Promise<{ cases: Case[]; total: number }> {
         urgent: group.some((r) => URGENT_REASONS.includes(r.report_type)),
         exists: first.reported_type === "user_profile" || found.has(key),
         media: await mediaOf(first),
-        earlierRemovals: removals.filter((a) => a.target_user_id === first.reported_user_id).length,
+        history: actions.filter((a) => a.target_user_id === first.reported_user_id),
       };
     })
   );
@@ -183,6 +211,22 @@ export async function closedReports(): Promise<Report[]> {
       .order("reviewed_at", { ascending: false })
       .limit(30)
   ) as unknown as Report[];
+}
+
+/** What a moderator can still take back: every ban, and warnings and suspensions
+ *  for as long as someone can object. No suspension runs longer than that. */
+export async function standingActions(): Promise<Action[]> {
+  const appealable = new Date(Date.now() - APPEAL_DAYS * 86_400_000).toISOString();
+  return must(
+    await supabaseAdmin
+      .from("moderation_actions")
+      .select(ACTION_COLUMNS)
+      .is("lifted_at", null)
+      .or(
+        `action_type.eq.account_banned,and(action_type.in.(warning,account_suspended),created_at.gt.${appealable})`
+      )
+      .order("created_at", { ascending: false })
+  ) as unknown as Action[];
 }
 
 /** Deletes the reported thing's files. They go before the row does: a post
@@ -212,6 +256,23 @@ export async function deleteReportedFiles(reportId: string): Promise<void> {
     files = ownFiles([row.clip_path], bucket, row.sender_id);
   }
   if (files.length > 0) must(await supabaseAdmin.storage.from(bucket).remove(files));
+}
+
+/** Files go before the database decides, so what it would refuse is refused first. */
+export async function requireNotBanned(reportId: string): Promise<void> {
+  const { reported_user_id: person } = must(
+    await supabaseAdmin.from("content_reports").select("reported_user_id").eq("id", reportId).single()
+  ) as { reported_user_id: string | null };
+  if (!person) throw new Error("REPORT_NO_ACCOUNT");
+  const bans = must(
+    await supabaseAdmin
+      .from("moderation_actions")
+      .select("id")
+      .eq("target_user_id", person)
+      .eq("action_type", "account_banned")
+      .is("lifted_at", null)
+  );
+  if (bans.length > 0) throw new Error("REPORT_ALREADY_BANNED");
 }
 
 async function one(table: string, columns: string, id: string): Promise<unknown> {
