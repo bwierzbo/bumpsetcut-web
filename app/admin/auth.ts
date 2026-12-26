@@ -2,12 +2,15 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { ADMIN_PAGES } from "@/lib/admin";
 
 // Cookie-based admin auth. Credentials live in env (ADMIN_USER / ADMIN_PASSWORD);
 // a successful login sets an httpOnly session cookie that the middleware checks.
 export async function login(formData: FormData) {
   const username = String(formData.get("username") ?? "");
   const password = String(formData.get("password") ?? "");
+  const asked = String(formData.get("next") ?? "");
+  const next = ADMIN_PAGES.includes(asked) ? asked : ADMIN_PAGES[0];
 
   if (username === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
     const store = await cookies();
@@ -18,9 +21,9 @@ export async function login(formData: FormData) {
       path: "/",
       maxAge: 60 * 60 * 24 * 30, // 30 days
     });
-    redirect("/admin/flywheel");
+    redirect(next);
   }
-  redirect("/admin/login?error=1");
+  redirect(`/admin/login?error=1&next=${encodeURIComponent(next)}`);
 }
 
 export async function logout() {

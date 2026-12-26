@@ -5,9 +5,9 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next } = await searchParams;
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-background px-4">
@@ -17,7 +17,6 @@ export default async function LoginPage({
       >
         <div className="mb-6 text-center">
           <h1 className="text-xl font-bold text-foreground">BumpSetCut Admin</h1>
-          <p className="mt-1 text-sm text-foreground-muted">Flywheel dashboard</p>
         </div>
 
         {error && (
@@ -26,6 +25,7 @@ export default async function LoginPage({
           </p>
         )}
 
+        <input type="hidden" name="next" value={next ?? ""} />
         <div className="space-y-3">
           <input
             name="username"

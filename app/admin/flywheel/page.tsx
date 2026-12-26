@@ -1,5 +1,5 @@
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
-import { logout } from "../auth";
+import { AdminHeader } from "../AdminHeader";
 import { DeleteButton } from "./DeleteButton";
 import { contributionFiles } from "@/lib/flywheel";
 
@@ -45,6 +45,7 @@ export default async function FlywheelDashboard() {
   return (
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-5xl px-6 py-10">
+        <AdminHeader current="/admin/flywheel" />
         {/* Header */}
         <div className="mb-8 flex items-start justify-between gap-4">
           <div>
@@ -56,14 +57,6 @@ export default async function FlywheelDashboard() {
               download, drag into a Roboflow batch, then delete.
             </p>
           </div>
-          <form action={logout}>
-            <button
-              type="submit"
-              className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium text-foreground-muted transition hover:text-foreground"
-            >
-              Sign out
-            </button>
-          </form>
         </div>
 
         {/* Empty state */}

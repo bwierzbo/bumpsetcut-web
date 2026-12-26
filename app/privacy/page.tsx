@@ -636,6 +636,10 @@ export default function PrivacyPage() {
                 Use automated detection for spam and inappropriate content
               </li>
               <li>May access reported content to investigate violations</li>
+              <li>
+                Keep a copy of what was reported, as it was at that moment, for
+                our moderators only; it is deleted with the account it is about
+              </li>
               <li>Retain moderation records for policy enforcement</li>
             </ul>
             <p className="text-foreground-muted leading-relaxed mb-6">
