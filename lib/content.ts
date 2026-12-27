@@ -226,12 +226,11 @@ export const features = [
     icon: "Star" as const,
     title: "Unlock Unlimited Processing",
     description:
-      "Go Pro for unlimited video processing, no watermarks, and cellular uploads. Perfect for serious players and coaches.",
+      "Go Pro for unlimited games, no watermarks, and cutting offline. Perfect for serious players and coaches.",
     details: [
-      "Unlimited video processing",
+      "Unlimited games, of any length",
       "No watermarks on exports",
-      "Upload on cellular data",
-      "Priority processing queue",
+      "Works offline",
     ],
   },
 ];
@@ -242,7 +241,7 @@ export const howItWorks = [
     icon: "Video" as const,
     title: "Import Your Video",
     description:
-      "Record a match or upload existing footage from your camera roll. BumpSetCut supports videos up to 500MB (free) or unlimited (Pro).",
+      "Record a match or upload existing footage from your camera roll. Your first 3 games are free, whatever their length.",
   },
   {
     step: 2,
@@ -267,9 +266,7 @@ export const pricing = {
     period: "",
     tagline: "Perfect for casual players",
     features: [
-      "3 videos per week",
-      "Videos up to 500MB",
-      "WiFi-only uploads",
+      "Your first 3 games, of any length",
       "AI rally detection",
       "Swipe-to-sort rally review",
       "Export with watermark",
@@ -281,22 +278,21 @@ export const pricing = {
   },
   pro: {
     name: "Pro",
-    price: "$7.99",
-    period: "/month",
+    // No number until the App Store prices are set.
+    price: "Monthly",
+    period: "or yearly",
     tagline: "For serious players & coaches",
     features: [
-      "Unlimited videos",
-      "No file size limits",
-      "Cellular uploads",
+      "Unlimited games, of any length",
+      "Works offline",
       "No watermarks",
       "AI rally detection",
       "Swipe-to-sort rally review",
       "Export to camera roll",
       "Community sharing",
       "Custom folders",
-      "Priority processing",
     ],
-    cta: "Start Free Trial",
+    cta: "Go Pro",
     highlighted: true,
   },
 };
@@ -371,7 +367,7 @@ export const faqItems = [
   {
     question: "How long does processing take?",
     answer:
-      "Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 15 or newer. Pro users get priority processing.",
+      "Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 15 or newer.",
     category: "Technical",
   },
   {
@@ -389,19 +385,19 @@ export const faqItems = [
   {
     question: "Is there a free trial?",
     answer:
-      "Yes! The free plan includes 3 video processing credits per week with no time limit. Try it as long as you want.",
+      "Your first 3 games are free, whatever their length. After that you need a subscription to cut more. A video with no rallies in it doesn't use a game.",
     category: "Account & Billing",
   },
   {
     question: "What happens if I cancel my Pro subscription?",
     answer:
-      "You keep all processed videos on your device. You'll revert to the free plan limits (3 videos/week, watermarks). Your community highlights remain public.",
+      "You keep all processed videos on your device. You can still watch and export them, with a watermark. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.",
     category: "Account & Billing",
   },
   {
     question: "Can I get a refund?",
     answer:
-      "Subscriptions are managed through the App Store. You can cancel anytime within 24 hours of purchase for a full refund. Contact Apple Support for refund requests.",
+      "Subscriptions are managed through the App Store. Apple decides on refunds: ask for one at reportaproblem.apple.com. You can cancel anytime, and Pro stays on until the end of the period you paid for.",
     category: "Account & Billing",
   },
   {
@@ -431,7 +427,7 @@ export const faqItems = [
   {
     question: "Why isn't my video processing?",
     answer:
-      "Common issues: Video too large (free users have a 500MB limit), low storage (processing requires 2x the original video size in free space), unsupported format (use MOV or MP4), weekly limit reached (free users can process 3 videos per week).",
+      "Common issues: Low storage (processing requires 2x the original video size in free space), unsupported format (use MOV or MP4), free games used (after 3 games, cutting more needs a subscription).",
     category: "Troubleshooting",
   },
   {
