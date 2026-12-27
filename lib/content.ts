@@ -282,7 +282,7 @@ export const pricing = {
     // The U.S. prices set in App Store Connect; change both together.
     price: "$7.99",
     period: "/month",
-    note: "Or $39.99 every 6 months, or $59.99 a year. U.S. prices.",
+    note: "Or $41.99 every 6 months (about $6.99 a month), or $71.99 a year (about $5.99 a month). U.S. prices.",
     tagline: "For serious players & coaches",
     features: [
       "Unlimited games, of any length",
