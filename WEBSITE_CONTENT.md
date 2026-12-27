@@ -153,7 +153,7 @@ Features:
 CTA: **Download Free**
 
 ### Pro Plan
-**Monthly or yearly** (the prices are set in App Store Connect; put the live ones here)
+**$7.99/month**, or $41.99 every 6 months, or $71.99 a year (U.S. prices, set in App Store Connect)
 
 **For serious players & coaches**
 
@@ -456,7 +456,7 @@ BumpSetCut is an iOS application that uses artificial intelligence and computer 
 ### Key Facts
 - **Launch Date:** [Your Launch Date]
 - **Platform:** iOS 17.0+
-- **Price:** 3 free games, then Pro, monthly or yearly
+- **Price:** 3 free games, then Pro at $7.99 a month, $41.99 every 6 months or $71.99 a year
 - **Technology:** CoreML, SwiftUI, AVFoundation, Supabase
 - **Target Users:** Volleyball players, coaches, teams, and enthusiasts
 
@@ -551,7 +551,7 @@ You've used your 3 free games. You're clearly getting value from BumpSetCut! �
 - ✅ Works offline
 - ✅ No watermarks on exports
 
-**Monthly or yearly. Cancel anytime.**
+**$7.99 a month, $41.99 every 6 months or $71.99 a year. Cancel anytime.**
 
 Ready to go unlimited?
 
