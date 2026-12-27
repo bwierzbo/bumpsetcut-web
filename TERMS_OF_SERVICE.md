@@ -58,7 +58,7 @@ The free version of BumpSetCut includes:
 
 ### 4.2 BumpSetCut Pro
 
-Pro is sold as a monthly or a yearly subscription. The price of each is shown in the app before you buy.
+Pro is sold as a monthly, a 6-month or a yearly subscription. The price of each is shown in the app before you buy.
 
 Pro subscription includes:
 - **Unlimited games** of any length
@@ -69,7 +69,7 @@ Pro subscription includes:
 
 ### 4.3 Subscription Terms
 
-- Subscriptions are billed monthly or yearly, as you choose, through Apple's in-app purchase system
+- Subscriptions are billed every month, every 6 months or every year, as you choose, through Apple's in-app purchase system
 - Payment is charged to your Apple ID account at purchase confirmation
 - Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period
 - Your account will be charged for renewal within 24 hours prior to the end of the current period
@@ -336,10 +336,10 @@ For questions about these Terms, please contact us:
 ## Summary of Key Terms
 
 ✅ **Free Tier:** first 3 games of any length, watermarked
-✅ **Pro Tier:** monthly or yearly, unlimited games, no watermarks
+✅ **Pro Tier:** monthly, every 6 months or yearly, unlimited games, no watermarks
 ✅ **Your Content:** You own it, we process it, you can delete it
 ✅ **Community:** Be respectful, no harassment, report violations
 ✅ **Moderation:** We review reports and enforce guidelines
-✅ **Subscription:** Auto-renews monthly or yearly, cancel anytime via Apple
+✅ **Subscription:** Auto-renews monthly, every 6 months or yearly, cancel anytime via Apple
 
 By using BumpSetCut, you agree to these Terms. Thank you for being part of our community!

@@ -139,8 +139,8 @@ export default function TermsPage() {
               4.2 BumpSetCut Pro
             </h3>
             <p className="text-foreground-muted leading-relaxed mb-4">
-              Pro is sold as a monthly or a yearly subscription. The price of
-              each is shown in the app before you buy.
+              Pro is sold as a monthly, a 6-month or a yearly subscription. The
+              price of each is shown in the app before you buy.
             </p>
             <p className="text-foreground-muted leading-relaxed mb-4">
               Pro subscription includes:
@@ -165,8 +165,9 @@ export default function TermsPage() {
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                Subscriptions are billed monthly or yearly, as you choose,
-                through Apple&apos;s in-app purchase system
+                Subscriptions are billed every month, every 6 months or every
+                year, as you choose, through Apple&apos;s in-app purchase
+                system
               </li>
               <li>
                 Payment is charged to your Apple ID account at purchase

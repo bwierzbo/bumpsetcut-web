@@ -264,6 +264,7 @@ export const pricing = {
     name: "Free",
     price: "$0",
     period: "",
+    note: "",
     tagline: "Perfect for casual players",
     features: [
       "Your first 3 games, of any length",
@@ -278,9 +279,10 @@ export const pricing = {
   },
   pro: {
     name: "Pro",
-    // No number until the App Store prices are set.
-    price: "Monthly",
-    period: "or yearly",
+    // The U.S. prices set in App Store Connect; change both together.
+    price: "$7.99",
+    period: "/month",
+    note: "Or $39.99 every 6 months, or $59.99 a year. U.S. prices.",
     tagline: "For serious players & coaches",
     features: [
       "Unlimited games, of any length",
