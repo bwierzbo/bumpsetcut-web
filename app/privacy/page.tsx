@@ -110,6 +110,15 @@ export default function PrivacyPage() {
                 <strong>Analytics Data:</strong> Crash reports, performance
                 metrics, feature usage statistics
               </li>
+              <li>
+                <strong>Notification Address:</strong> If you allow
+                notifications, the code Apple gives us to reach your device,
+                which kinds of notification you turned off, and a record of
+                the ones we sent about follows, comments and likes, so that
+                you don&apos;t hear of the same thing twice in a day. We
+                remove the code when you sign out, and all of it when you
+                delete your account
+              </li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
@@ -361,6 +370,11 @@ export default function PrivacyPage() {
                 Apple authentication
               </li>
               <li>
+                <strong>Apple (Notifications):</strong> Delivers notifications
+                to your device. Apple receives the text of the notification,
+                such as who liked your post or what a message says
+              </li>
+              <li>
                 <strong>Google (Authentication):</strong> Handles Google
                 sign-in
               </li>
@@ -504,7 +518,10 @@ export default function PrivacyPage() {
                 Turn footage sharing off (Settings &rarr; Improve Detection)
               </li>
               <li>Opt out of analytics (via iOS Settings)</li>
-              <li>Control notification preferences</li>
+              <li>
+                Choose which notifications you get (Settings &rarr;
+                Notifications)
+              </li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">

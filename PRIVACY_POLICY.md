@@ -27,6 +27,7 @@ When you use the App, we automatically collect certain information:
 - **Usage Data:** App features used, rally processing statistics, viewing patterns, session duration
 - **Video Metadata:** Duration, file size, volleyball type (beach/indoor), rally statistics
 - **Analytics Data:** Crash reports, performance metrics, feature usage statistics
+- **Notification Address:** If you allow notifications, the code Apple gives us to reach your device, which kinds of notification you turned off, and a record of the ones we sent about follows, comments and likes, so that you don't hear of the same thing twice in a day. We remove the code when you sign out, and all of it when you delete your account
 
 ### 1.3 Information From Third Parties
 
@@ -109,6 +110,7 @@ We share information with trusted third-party service providers:
 
 - **Supabase (Backend Infrastructure):** Stores user data, videos, and social content in secure PostgreSQL databases with Row Level Security
 - **Apple (Authentication):** Handles Sign in with Apple authentication
+- **Apple (Notifications):** Delivers notifications to your device. Apple receives the text of the notification, such as who liked your post or what a message says
 - **Cloud Storage:** Stores video files and rally highlights
 
 All service providers are contractually required to protect your data and use it only for the purposes we specify.
@@ -165,7 +167,7 @@ Depending on your location, you may have the following rights:
 - Make your account private (Edit Profile → Private account)
 - Turn footage sharing off (Settings → Improve Detection)
 - Opt out of analytics (via iOS Settings)
-- Control notification preferences
+- Choose which notifications you get (Settings → Notifications)
 
 ### 6.4 Data Minimization
 - We only collect data necessary for core functionality
