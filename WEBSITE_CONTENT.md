@@ -110,7 +110,6 @@ Go Pro for unlimited games, no watermarks, and cutting offline. Perfect for seri
 - Unlimited games, of any length
 - No watermarks on exports
 - Works offline
-- Priority processing queue
 
 ---
 
@@ -167,7 +166,6 @@ Features:
 - ✅ Export to camera roll
 - ✅ Community sharing
 - ✅ Custom folders
-- ✅ Priority processing
 
 CTA: **Go Pro**
 
@@ -224,7 +222,7 @@ BumpSetCut requires iOS 17.0 or later. It works on iPhone 12 and newer models. i
 Yes! Video processing happens entirely on your device using CoreML. No internet connection required for rally detection. Internet is only needed for uploading videos and accessing the community feed.
 
 #### How long does processing take?
-Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 14 or newer. Pro users get priority processing.
+Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 14 or newer.
 
 #### Where are my videos stored?
 Your videos are stored on your device. Processed rallies can be exported to your camera roll. If you share highlights to the community, they're hosted securely on Supabase cloud storage. Unless you turn footage sharing off, short clips of the rallies the app finds are also sent to us over Wi-Fi to improve detection.
@@ -241,7 +239,7 @@ Your first 3 games are free, whatever their length. After that you need a subscr
 You keep all processed videos on your device. You can still watch and export them, with a watermark. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.
 
 #### Can I get a refund?
-Subscriptions are managed through the App Store. You can cancel anytime within 24 hours of purchase for a full refund. Contact Apple Support for refund requests.
+Subscriptions are managed through the App Store. Apple decides on refunds: ask for one at reportaproblem.apple.com. You can cancel anytime, and Pro stays on until the end of the period you paid for.
 
 #### Is there a team or coach discount?
 Not yet, but we're working on team plans. Contact us at support@bumpsetcut.com if you're interested in bulk licensing.
@@ -552,7 +550,6 @@ You've used your 3 free games. You're clearly getting value from BumpSetCut! �
 - ✅ Unlimited games, of any length
 - ✅ Works offline
 - ✅ No watermarks on exports
-- ✅ Priority processing queue
 
 **Monthly or yearly. Cancel anytime.**
 

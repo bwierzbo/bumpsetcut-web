@@ -231,7 +231,6 @@ export const features = [
       "Unlimited games, of any length",
       "No watermarks on exports",
       "Works offline",
-      "Priority processing queue",
     ],
   },
 ];
@@ -292,7 +291,6 @@ export const pricing = {
       "Export to camera roll",
       "Community sharing",
       "Custom folders",
-      "Priority processing",
     ],
     cta: "Go Pro",
     highlighted: true,
@@ -369,7 +367,7 @@ export const faqItems = [
   {
     question: "How long does processing take?",
     answer:
-      "Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 15 or newer. Pro users get priority processing.",
+      "Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 15 or newer.",
     category: "Technical",
   },
   {
@@ -399,7 +397,7 @@ export const faqItems = [
   {
     question: "Can I get a refund?",
     answer:
-      "Subscriptions are managed through the App Store. You can cancel anytime within 24 hours of purchase for a full refund. Contact Apple Support for refund requests.",
+      "Subscriptions are managed through the App Store. Apple decides on refunds: ask for one at reportaproblem.apple.com. You can cancel anytime, and Pro stays on until the end of the period you paid for.",
     category: "Account & Billing",
   },
   {
