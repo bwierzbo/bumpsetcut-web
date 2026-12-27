@@ -1,6 +1,6 @@
 # Privacy Policy for BumpSetCut
 
-**Last Updated:** December 26, 2026
+**Last Updated:** December 27, 2026
 
 BumpSetCut ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App").
 
@@ -14,7 +14,7 @@ When you use BumpSetCut, you may provide us with the following information:
 
 - **Account Information:** Email address, username, display name, and profile picture (via Apple Sign-In)
 - **User-Generated Content:** Videos you upload, rally highlights you share, comments, captions, and other content you create
-- **Profile Information:** Bio, profile customization, and preferences
+- **Profile Information (optional):** Bio, team, and the player details you choose to add: what you play, position, level, height, handedness, and Instagram handle
 - **Your Age Group:** When you use an account we ask for your birthday. We work out your age group from it (under 13, 13 to 17, or 18 and over) and do not keep the date. If you are 13 to 17 we also keep the first day of the month after your 18th birthday, so the App knows when you become an adult. Nobody else sees your age group.
 - **Communication Data:** Messages sent through the app, support requests, and feedback
 - **Footage for Training (only if you say yes):** Clips of the rallies the App finds in the videos you process, with what the detector saw in them, sent to us to improve detection. Section 1.4 says exactly what is sent and how to turn it off.
@@ -23,10 +23,12 @@ When you use BumpSetCut, you may provide us with the following information:
 
 When you use the App, we automatically collect certain information:
 
-- **Device Information:** Device type, operating system version, unique device identifiers
-- **Usage Data:** App features used, rally processing statistics, viewing patterns, session duration
-- **Video Metadata:** Duration, file size, volleyball type (beach/indoor), rally statistics
-- **Analytics Data:** Crash reports, performance metrics, feature usage statistics
+- **Notification Token:** If you allow notifications while signed in, the code Apple gives your device so we can send them. It is removed when you sign out
+- **Your Stats:** If you are signed in, how many rallies the App has found for you and how much time it has cut, saved to your account
+- **Details of Posted Rallies:** When you post a rally, details of it such as its length and quality score
+- **Device Details With Training Clips:** Your device model, iOS version, and app version, only with clips you agreed to share (section 1.4)
+
+The App has no analytics, advertising, or crash-reporting service in it. If you choose to share analytics with developers in your iPhone's settings, or send feedback through TestFlight, Apple passes crash reports and that feedback to us.
 
 ### 1.3 Information From Third Parties
 
@@ -71,10 +73,7 @@ We use the collected information for the following purposes:
 
 ### 2.3 Service Improvement
 - Train and test rally and ball detection on the footage shared with us (section 1.4)
-- Analyze usage patterns to improve rally detection accuracy
-- Identify and fix bugs and performance issues
-- Develop new features based on user behavior
-- Optimize video processing algorithms
+- Fix bugs and improve the App using the feedback and crash reports you choose to share
 
 ### 2.4 Communication
 - Send important service updates and announcements
@@ -133,14 +132,14 @@ We retain your information for as long as necessary to provide our services:
 - **Legal Obligations:** Some data may be retained longer if required by law
 - **Aggregated Data:** Anonymized usage statistics may be retained indefinitely
 
-You can request account deletion at any time through Settings → Account → Delete Account.
+You can delete your account at any time in Settings → Social & Privacy → Delete Account. Deleting it does not cancel a Pro subscription: cancel that in your App Store account settings.
 
 ## 5. Data Security
 
 We implement industry-standard security measures to protect your information:
 
 - **Encryption:** Data encrypted in transit (TLS/SSL) and at rest
-- **Authentication:** Secure authentication via Apple Sign-In
+- **Authentication:** Sign in with Apple, Google sign-in, or email and password
 - **Access Controls:** Row Level Security (RLS) policies in database
 - **Regular Audits:** Periodic security reviews and updates
 - **Secure Storage:** Videos stored with access-controlled cloud storage
@@ -164,7 +163,6 @@ Depending on your location, you may have the following rights:
 - Block users to control who sees your content
 - Make your account private (Edit Profile → Private account)
 - Turn footage sharing off (Settings → Improve Detection)
-- Opt out of analytics (via iOS Settings)
 - Control notification preferences
 
 ### 6.4 Data Minimization
@@ -177,7 +175,7 @@ To exercise these rights, contact us at privacy@bumpsetcut.com or use in-app set
 
 BumpSetCut is not intended for users under 13 years of age. We do not knowingly collect personal information from children under 13. If the birthday given for an account is under 13, we close the account at once: nobody else can see it and nothing can be added to it. It can be deleted right away in the App, and otherwise we delete it and everything in it after 7 days. If the birthday was a mistake, email support@bumpsetcut.com within those 7 days. If we learn in any other way that we have collected information from a child under 13, we will delete it.
 
-The App is rated 12+ due to social features and user-generated content.
+The App is rated 13+ in most countries due to social features and user-generated content.
 
 ## 8. California Privacy Rights (CCPA)
 
@@ -195,7 +193,7 @@ To exercise these rights, email privacy@bumpsetcut.com with "CCPA Request" in th
 If you are in the European Economic Area (EEA), you have additional rights under GDPR:
 
 - **Legal Basis:** We process data based on consent, contract performance, and legitimate interests
-- **Footage Shared for Training:** In the EEA and the United Kingdom the App asks first, and nothing is shared unless you say yes. You can withdraw that at any time by turning sharing off, and you can ask us to delete what was sent (section 1.4).
+- **Footage Shared for Training:** The App asks first, and nothing is shared unless you say yes. You can withdraw that at any time by turning sharing off, and you can ask us to delete what was sent (section 1.4).
 - **Data Portability:** Export your data in a machine-readable format
 - **Right to Object:** Object to processing based on legitimate interests
 - **Supervisory Authority:** File a complaint with your local data protection authority
@@ -254,7 +252,7 @@ Your continued use of the App after changes constitutes acceptance of the update
 If you have questions about this Privacy Policy or our privacy practices, please contact us:
 
 **Email:** privacy@bumpsetcut.com
-**Support:** In-app Settings → Help & Support
+**Support:** In-app Settings → Legal → Contact Support
 **Website:** https://bumpsetcut.com/privacy
 
 ---

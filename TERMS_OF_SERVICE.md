@@ -31,7 +31,7 @@ The App is provided "as is" and we make no guarantees about rally detection accu
 
 ### 3.1 Account Creation
 
-- You must create an account using Sign in with Apple
+- You can find rallies without an account. Posting, commenting, and messages need one, made with Sign in with Apple, Google, or email
 - You are responsible for maintaining account security
 - You must provide accurate and complete information
 - You may not share your account credentials with others
@@ -64,8 +64,6 @@ Pro subscription includes:
 - **Unlimited games** of any length
 - **Offline processing** (no internet connection needed)
 - **No watermarks** on exported videos
-- Priority support (future)
-- Advanced settings (future)
 
 ### 4.3 Subscription Terms
 
@@ -148,7 +146,7 @@ To maintain a positive community, users must:
 
 ### 6.2 Create Appropriate Content
 - Share volleyball-related content
-- Keep content family-friendly (12+ rating)
+- Keep content family-friendly (13+ rating)
 - No spam or repetitive posts
 - No misleading or deceptive content
 
@@ -217,7 +215,7 @@ You may not:
 ### 10.1 Apple Services
 
 The App uses Apple services including:
-- Sign in with Apple for authentication
+- Sign in with Apple, one of the ways to sign in
 - In-App Purchases for subscriptions
 - App Store for distribution
 

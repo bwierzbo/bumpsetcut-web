@@ -249,7 +249,7 @@ See our [Privacy Policy](https://bumpsetcut.com/privacy) for full details.
 
 You can:
 - Delete your posts anytime
-- Delete your account (Settings → Account → Delete Account)
+- Delete your account (Settings → Social & Privacy → Delete Account)
 - Block users who bother you
 - Report content that violates guidelines
 - Make your profile private (coming soon)
@@ -320,7 +320,7 @@ Report it immediately. We'll review ASAP and report to authorities if necessary.
 
 ### How do I delete my account?
 
-Settings → Account → Delete Account. This is permanent and removes all your data from our servers.
+Settings → Social & Privacy → Delete Account. This is permanent and removes all your data from our servers.
 
 ---
 

@@ -69,7 +69,7 @@ export default function CommunityGuidelinesPage() {
             <p className="text-foreground-muted leading-relaxed mb-4">
               BumpSetCut is designed for sharing volleyball highlights. Keep your
               content relevant, family-friendly, and appropriate for our
-              community (rated 12+).
+              community (rated 13+).
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
