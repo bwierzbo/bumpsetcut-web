@@ -250,7 +250,7 @@ Not yet, but we're working on team plans. Contact us at support@bumpsetcut.com i
 Other users only see the highlights you post to the community feed. Unless you turn off footage sharing (Settings → Improve Detection), clips of the rallies the app finds are sent to us and watched by our team to train rally detection. They are never posted or shown to other users. See our Privacy Policy for details.
 
 #### Can I delete my account?
-Yes. Go to Settings → Account → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.
+Yes. Go to Settings → Social & Privacy → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.
 
 #### How do you handle inappropriate content?
 Users can report posts for spam, harassment, or inappropriate content. We review all reports within 24 hours. See our [Community Guidelines](https://bumpsetcut.com/community-guidelines) for details.

@@ -158,7 +158,7 @@ export const community = {
 
 export const closing = {
   headline: "Film the game. Keep the rallies.",
-  body: "BumpSetCut is coming to iPhone. Rally detection runs on your phone, and the free plan covers three videos a week.",
+  body: "BumpSetCut is coming to iPhone. Rally detection runs on your phone, and your first 3 games are free.",
 };
 
 export const features = [
@@ -417,7 +417,7 @@ export const faqItems = [
   {
     question: "Can I delete my account?",
     answer:
-      "Yes. Go to Settings → Account → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.",
+      "Yes. Go to Settings → Social & Privacy → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.",
     category: "Privacy & Content",
   },
   {

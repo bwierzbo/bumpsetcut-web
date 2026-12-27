@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 26, 2026
+              Last Updated: December 27, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               BumpSetCut (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
@@ -65,8 +65,9 @@ export default function PrivacyPage() {
                 else sees your age group.
               </li>
               <li>
-                <strong>Profile Information:</strong> Bio, profile
-                customization, and preferences
+                <strong>Profile Information (optional):</strong> Bio, team, and
+                the player details you choose to add: what you play, position,
+                level, height, handedness, and Instagram handle
               </li>
               <li>
                 <strong>Communication Data:</strong> Direct messages you send to
@@ -95,22 +96,31 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                <strong>Device Information:</strong> Device type, operating
-                system version, unique device identifiers
+                <strong>Notification Token:</strong> If you allow notifications
+                while signed in, the code Apple gives your device so we can
+                send them. It is removed when you sign out
               </li>
               <li>
-                <strong>Usage Data:</strong> App features used, rally processing
-                statistics, viewing patterns, session duration
+                <strong>Your Stats:</strong> If you are signed in, how many
+                rallies the App has found for you and how much time it has cut,
+                saved to your account
               </li>
               <li>
-                <strong>Video Metadata:</strong> Duration, file size, volleyball
-                type (beach/indoor), rally statistics
+                <strong>Details of Posted Rallies:</strong> When you post a
+                rally, details of it such as its length and quality score
               </li>
               <li>
-                <strong>Analytics Data:</strong> Crash reports, performance
-                metrics, feature usage statistics
+                <strong>Device Details With Training Clips:</strong> Your device
+                model, iOS version, and app version, only with clips you agreed
+                to share (section 1.4)
               </li>
             </ul>
+            <p className="text-foreground-muted leading-relaxed mb-6">
+              The App has no analytics, advertising, or crash-reporting service
+              in it. If you choose to share analytics with developers in your
+              iPhone&apos;s settings, or send feedback through TestFlight, Apple
+              passes crash reports and that feedback to us.
+            </p>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
               1.3 Information From Third Parties
@@ -265,11 +275,9 @@ export default function PrivacyPage() {
                 with us (section 1.4)
               </li>
               <li>
-                Analyze usage patterns to improve rally detection accuracy
+                Fix bugs and improve the App using the feedback and crash
+                reports you choose to share
               </li>
-              <li>Identify and fix bugs and performance issues</li>
-              <li>Develop new features based on user behavior</li>
-              <li>Optimize video processing algorithms</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
@@ -428,8 +436,9 @@ export default function PrivacyPage() {
               </li>
             </ul>
             <p className="text-foreground-muted leading-relaxed mb-6">
-              You can request account deletion at any time through Settings
-              &rarr; Account &rarr; Delete Account.
+              You can delete your account at any time in Settings &rarr; Social
+              &amp; Privacy &rarr; Delete Account. Deleting it does not cancel a
+              Pro subscription: cancel that in your App Store account settings.
             </p>
 
             {/* Section 5 */}
@@ -446,8 +455,8 @@ export default function PrivacyPage() {
                 and at rest
               </li>
               <li>
-                <strong>Authentication:</strong> Secure authentication via Apple
-                Sign-In
+                <strong>Authentication:</strong> Sign in with Apple, Google
+                sign-in, or email and password
               </li>
               <li>
                 <strong>Access Controls:</strong> Row Level Security (RLS)
@@ -503,7 +512,6 @@ export default function PrivacyPage() {
               <li>
                 Turn footage sharing off (Settings &rarr; Improve Detection)
               </li>
-              <li>Opt out of analytics (via iOS Settings)</li>
               <li>Control notification preferences</li>
             </ul>
 
@@ -549,7 +557,7 @@ export default function PrivacyPage() {
               collected information from a child under 13, we will delete it.
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
-              The App is rated 12+ due to social features and user-generated
+              The App is rated 13+ in most countries due to social features and user-generated
               content.
             </p>
 
@@ -603,9 +611,8 @@ export default function PrivacyPage() {
                 contract performance, and legitimate interests
               </li>
               <li>
-                <strong>Footage Shared for Training:</strong> In the EEA and
-                the United Kingdom the App asks first, and nothing is shared
-                unless you say yes. You can withdraw that at any time by
+                <strong>Footage Shared for Training:</strong> The App asks first,
+                and nothing is shared unless you say yes. You can withdraw that at any time by
                 turning sharing off, and you can ask us to delete what was
                 sent (section 1.4).
               </li>
@@ -765,8 +772,8 @@ export default function PrivacyPage() {
                 </a>
               </li>
               <li>
-                <strong>Support:</strong> In-app Settings &rarr; Help &amp;
-                Support
+                <strong>Support:</strong> In-app Settings &rarr; Legal &rarr;
+                Contact Support
               </li>
             </ul>
           </div>

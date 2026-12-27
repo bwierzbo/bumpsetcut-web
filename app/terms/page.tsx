@@ -90,7 +90,11 @@ export default function TermsPage() {
               3.1 Account Creation
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
-              <li>You must create an account using Sign in with Apple</li>
+              <li>
+                You can find rallies without an account. Posting, commenting,
+                and messages need one, made with Sign in with Apple, Google, or
+                email
+              </li>
               <li>You are responsible for maintaining account security</li>
               <li>You must provide accurate and complete information</li>
               <li>
@@ -156,8 +160,6 @@ export default function TermsPage() {
               <li>
                 <strong>No watermarks</strong> on exported videos
               </li>
-              <li>Priority support (future)</li>
-              <li>Advanced settings (future)</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
@@ -348,7 +350,7 @@ export default function TermsPage() {
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>Share volleyball-related content</li>
-              <li>Keep content family-friendly (12+ rating)</li>
+              <li>Keep content family-friendly (13+ rating)</li>
               <li>No spam or repetitive posts</li>
               <li>No misleading or deceptive content</li>
             </ul>
@@ -519,7 +521,7 @@ export default function TermsPage() {
               The App uses Apple services including:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
-              <li>Sign in with Apple for authentication</li>
+              <li>Sign in with Apple, one of the ways to sign in</li>
               <li>In-App Purchases for subscriptions</li>
               <li>App Store for distribution</li>
             </ul>
