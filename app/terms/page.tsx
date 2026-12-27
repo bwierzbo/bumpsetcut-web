@@ -19,7 +19,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 25, 2026
+              Last Updated: December 27, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               Please read these Terms of Service (&quot;Terms&quot;) carefully
@@ -127,30 +127,31 @@ export default function TermsPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                3 video processing credits per week (resets Monday 00:00)
+                Your first 3 games: 3 videos in which the app finds rallies, of
+                any length. They are counted once per device and do not renew
               </li>
-              <li>500MB maximum video file size</li>
-              <li>WiFi-only video processing</li>
+              <li>Video processing while connected to the internet</li>
               <li>Watermarked exported videos</li>
               <li>Access to social features</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
-              4.2 BumpSetCut Pro ($7.99/month)
+              4.2 BumpSetCut Pro
             </h3>
+            <p className="text-foreground-muted leading-relaxed mb-4">
+              Pro is sold as a monthly or a yearly subscription. The price of
+              each is shown in the app before you buy.
+            </p>
             <p className="text-foreground-muted leading-relaxed mb-4">
               Pro subscription includes:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                <strong>Unlimited video processing</strong> (no weekly limits)
+                <strong>Unlimited games</strong> of any length
               </li>
               <li>
-                <strong>Unlimited file sizes</strong> (process any video length)
-              </li>
-              <li>
-                <strong>Cellular processing</strong> (process videos on mobile
-                data)
+                <strong>Offline processing</strong> (no internet connection
+                needed)
               </li>
               <li>
                 <strong>No watermarks</strong> on exported videos
@@ -164,8 +165,8 @@ export default function TermsPage() {
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                Subscriptions are billed monthly through Apple&apos;s in-app
-                purchase system
+                Subscriptions are billed monthly or yearly, as you choose,
+                through Apple&apos;s in-app purchase system
               </li>
               <li>
                 Payment is charged to your Apple ID account at purchase
@@ -183,7 +184,7 @@ export default function TermsPage() {
                 You can manage and cancel subscriptions in your Apple ID account
                 settings
               </li>
-              <li>No refunds for partial months or unused credits</li>
+              <li>No refunds for part of a billing period</li>
               <li>
                 Cancellation takes effect at the end of the current billing
                 period

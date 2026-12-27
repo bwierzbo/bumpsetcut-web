@@ -1,6 +1,6 @@
 # Terms of Service for BumpSetCut
 
-**Last Updated:** December 25, 2026
+**Last Updated:** December 27, 2026
 
 Please read these Terms of Service ("Terms") carefully before using the BumpSetCut mobile application (the "App"). These Terms govern your access to and use of the App.
 
@@ -51,30 +51,30 @@ You may delete your account at any time through Settings.
 ### 4.1 Free Tier
 
 The free version of BumpSetCut includes:
-- 3 video processing credits per week (resets Monday 00:00)
-- 500MB maximum video file size
-- WiFi-only video processing
+- Your first 3 games: 3 videos in which the app finds rallies, of any length. They are counted once per device and do not renew
+- Video processing while connected to the internet
 - Watermarked exported videos
 - Access to social features
 
-### 4.2 BumpSetCut Pro ($7.99/month)
+### 4.2 BumpSetCut Pro
+
+Pro is sold as a monthly or a yearly subscription. The price of each is shown in the app before you buy.
 
 Pro subscription includes:
-- **Unlimited video processing** (no weekly limits)
-- **Unlimited file sizes** (process any video length)
-- **Cellular processing** (process videos on mobile data)
+- **Unlimited games** of any length
+- **Offline processing** (no internet connection needed)
 - **No watermarks** on exported videos
 - Priority support (future)
 - Advanced settings (future)
 
 ### 4.3 Subscription Terms
 
-- Subscriptions are billed monthly through Apple's in-app purchase system
+- Subscriptions are billed monthly or yearly, as you choose, through Apple's in-app purchase system
 - Payment is charged to your Apple ID account at purchase confirmation
 - Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period
 - Your account will be charged for renewal within 24 hours prior to the end of the current period
 - You can manage and cancel subscriptions in your Apple ID account settings
-- No refunds for partial months or unused credits
+- No refunds for part of a billing period
 - Cancellation takes effect at the end of the current billing period
 
 ### 4.4 Price Changes
@@ -335,11 +335,11 @@ For questions about these Terms, please contact us:
 
 ## Summary of Key Terms
 
-✅ **Free Tier:** 3 videos/week, 500MB max, WiFi-only, watermarked
-✅ **Pro Tier:** $7.99/month, unlimited processing, no watermarks
+✅ **Free Tier:** first 3 games of any length, watermarked
+✅ **Pro Tier:** monthly or yearly, unlimited games, no watermarks
 ✅ **Your Content:** You own it, we process it, you can delete it
 ✅ **Community:** Be respectful, no harassment, report violations
 ✅ **Moderation:** We review reports and enforce guidelines
-✅ **Subscription:** Auto-renews monthly, cancel anytime via Apple
+✅ **Subscription:** Auto-renews monthly or yearly, cancel anytime via Apple
 
 By using BumpSetCut, you agree to these Terms. Thank you for being part of our community!
