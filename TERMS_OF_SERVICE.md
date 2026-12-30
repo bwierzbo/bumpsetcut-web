@@ -1,6 +1,6 @@
 # Terms of Service for BumpSetCut
 
-**Last Updated:** December 27, 2026
+**Last Updated:** December 30, 2026
 
 Please read these Terms of Service ("Terms") carefully before using the BumpSetCut mobile application (the "App"). These Terms govern your access to and use of the App.
 
@@ -53,7 +53,7 @@ You may delete your account at any time through Settings.
 The free version of BumpSetCut includes:
 - Your first 3 games: 3 videos in which the app finds rallies, of any length. They are counted once per device and do not renew
 - Video processing while connected to the internet
-- Watermarked exported videos
+- Exported videos in full quality, without a watermark
 - Access to social features
 
 ### 4.2 BumpSetCut Pro
@@ -63,7 +63,6 @@ Pro is sold as a monthly, a 6-month or a yearly subscription. The price of each 
 Pro subscription includes:
 - **Unlimited games** of any length
 - **Offline processing** (no internet connection needed)
-- **No watermarks** on exported videos
 
 ### 4.3 Subscription Terms
 
@@ -333,8 +332,8 @@ For questions about these Terms, please contact us:
 
 ## Summary of Key Terms
 
-✅ **Free Tier:** first 3 games of any length, watermarked
-✅ **Pro Tier:** monthly, every 6 months or yearly, unlimited games, no watermarks
+✅ **Free Tier:** first 3 games of any length
+✅ **Pro Tier:** monthly, every 6 months or yearly, unlimited games, offline processing
 ✅ **Your Content:** You own it, we process it, you can delete it
 ✅ **Community:** Be respectful, no harassment, report violations
 ✅ **Moderation:** We review reports and enforce guidelines

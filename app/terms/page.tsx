@@ -19,7 +19,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 27, 2026
+              Last Updated: December 30, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               Please read these Terms of Service (&quot;Terms&quot;) carefully
@@ -135,7 +135,7 @@ export default function TermsPage() {
                 any length. They are counted once per device and do not renew
               </li>
               <li>Video processing while connected to the internet</li>
-              <li>Watermarked exported videos</li>
+              <li>Exported videos in full quality, without a watermark</li>
               <li>Access to social features</li>
             </ul>
 
@@ -156,9 +156,6 @@ export default function TermsPage() {
               <li>
                 <strong>Offline processing</strong> (no internet connection
                 needed)
-              </li>
-              <li>
-                <strong>No watermarks</strong> on exported videos
               </li>
             </ul>
 
