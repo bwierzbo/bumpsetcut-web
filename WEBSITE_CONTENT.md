@@ -104,11 +104,10 @@ Save processed rallies directly to your photo library or share them anywhere. Yo
 **Title:** Unlock Unlimited Processing
 
 **Description:**
-Go Pro for unlimited games, no watermarks, and cutting offline. Perfect for serious players and coaches.
+Go Pro for unlimited games and cutting offline. Perfect for serious players and coaches.
 
 **Details:**
 - Unlimited games, of any length
-- No watermarks on exports
 - Works offline
 
 ---
@@ -146,7 +145,7 @@ Features:
 - ✅ Your first 3 games, of any length
 - ✅ AI rally detection
 - ✅ TikTok-style viewer
-- ✅ Export with watermark
+- ✅ Full-quality export, no watermark
 - ✅ Community sharing
 - ✅ Custom folders
 
@@ -160,7 +159,6 @@ CTA: **Download Free**
 Features:
 - ✅ **Unlimited games, of any length**
 - ✅ **Works offline**
-- ✅ **No watermarks**
 - ✅ AI rally detection
 - ✅ TikTok-style viewer
 - ✅ Export to camera roll
@@ -236,7 +234,7 @@ Video processing is CPU-intensive and will use battery. We recommend processing 
 Your first 3 games are free, whatever their length. After that you need a subscription to cut more. A video with no rallies in it doesn't use a game.
 
 #### What happens if I cancel my Pro subscription?
-You keep all processed videos on your device. You can still watch and export them, with a watermark. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.
+You keep all processed videos on your device. You can still watch and export them. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.
 
 #### Can I get a refund?
 Subscriptions are managed through the App Store. Apple decides on refunds: ask for one at reportaproblem.apple.com. You can cancel anytime, and Pro stays on until the end of the period you paid for.
@@ -426,7 +424,6 @@ Use these CTAs throughout the site:
 - Upgrade to Pro
 - Start With 3 Free Games
 - Go Unlimited
-- Remove Watermarks
 
 ---
 
@@ -528,7 +525,7 @@ Export to camera roll or share to the BumpSetCut community feed.
 ✅ TikTok-style viewer
 ✅ Export & share
 
-Need more? Upgrade to Pro for unlimited processing and no watermarks.
+Need more? Upgrade to Pro for unlimited games, offline too.
 
 Questions? Reply to this email or visit our [FAQ](https://bumpsetcut.com/faq).
 
@@ -549,7 +546,6 @@ You've used your 3 free games. You're clearly getting value from BumpSetCut! �
 **Upgrade to Pro and unlock:**
 - ✅ Unlimited games, of any length
 - ✅ Works offline
-- ✅ No watermarks on exports
 
 **$7.99 a month, $41.99 every 6 months or $71.99 a year. Cancel anytime.**
 

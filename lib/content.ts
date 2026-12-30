@@ -226,10 +226,9 @@ export const features = [
     icon: "Star" as const,
     title: "Unlock Unlimited Processing",
     description:
-      "Go Pro for unlimited games, no watermarks, and cutting offline. Perfect for serious players and coaches.",
+      "Go Pro for unlimited games and cutting offline. Perfect for serious players and coaches.",
     details: [
       "Unlimited games, of any length",
-      "No watermarks on exports",
       "Works offline",
     ],
   },
@@ -270,7 +269,7 @@ export const pricing = {
       "Your first 3 games, of any length",
       "AI rally detection",
       "Swipe-to-sort rally review",
-      "Export with watermark",
+      "Full-quality export, no watermark",
       "Community sharing",
       "Custom folders",
     ],
@@ -287,7 +286,6 @@ export const pricing = {
     features: [
       "Unlimited games, of any length",
       "Works offline",
-      "No watermarks",
       "AI rally detection",
       "Swipe-to-sort rally review",
       "Export to camera roll",
@@ -393,7 +391,7 @@ export const faqItems = [
   {
     question: "What happens if I cancel my Pro subscription?",
     answer:
-      "You keep all processed videos on your device. You can still watch and export them, with a watermark. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.",
+      "You keep all processed videos on your device. You can still watch and export them. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.",
     category: "Account & Billing",
   },
   {
