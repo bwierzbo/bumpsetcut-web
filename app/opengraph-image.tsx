@@ -28,7 +28,6 @@ export default async function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={iconSrc}
           alt=""

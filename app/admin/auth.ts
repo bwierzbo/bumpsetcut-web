@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { ADMIN_PAGES } from "@/lib/admin";
+import { ADMIN_PAGES, sameSecret } from "@/lib/admin";
 
 // Cookie-based admin auth. Credentials live in env (ADMIN_USER / ADMIN_PASSWORD);
 // a successful login sets an httpOnly session cookie that the middleware checks.
@@ -12,7 +12,8 @@ export async function login(formData: FormData) {
   const asked = String(formData.get("next") ?? "");
   const next = ADMIN_PAGES.includes(asked) ? asked : ADMIN_PAGES[0];
 
-  if (username === process.env.ADMIN_USER && password === process.env.ADMIN_PASSWORD) {
+  const known = sameSecret(username, process.env.ADMIN_USER);
+  if (sameSecret(password, process.env.ADMIN_PASSWORD) && known) {
     const store = await cookies();
     store.set("admin_session", process.env.ADMIN_SESSION_TOKEN ?? "", {
       httpOnly: true,

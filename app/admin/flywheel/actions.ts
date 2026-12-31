@@ -15,7 +15,7 @@ export async function deleteContribution(_: string | null, form: FormData): Prom
 
   const { data: row, error } = await supabaseAdmin
     .from("flywheel_contributions")
-    .select("frame_urls, clip_urls")
+    .select("user_id, frame_urls, clip_urls")
     .eq("id", id)
     .maybeSingle();
   if (error) return FAILED;

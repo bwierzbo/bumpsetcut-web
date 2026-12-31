@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { sameSecret } from "@/lib/admin";
 import { contributionFiles } from "@/lib/flywheel";
 
 export const runtime = "nodejs";
+
+/** A value the app sent, as plain text: it must not become markup in our mail. */
+const text = (value: unknown, missing = "?") =>
+  String(value ?? missing).slice(0, 500).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 // Called by the Supabase Database Webhook on INSERT into flywheel_contributions.
 // Sends a heads-up email to admin@bumpsetcut.com linking to the dashboard.
 // Protected by a shared secret header (Supabase webhooks can send custom headers).
 export async function POST(req: NextRequest) {
-  const secret = process.env.FLYWHEEL_WEBHOOK_SECRET;
-  if (!secret || req.headers.get("x-flywheel-secret") !== secret) {
+  if (!sameSecret(req.headers.get("x-flywheel-secret"), process.env.FLYWHEEL_WEBHOOK_SECRET)) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
@@ -35,13 +39,13 @@ export async function POST(req: NextRequest) {
     html: `
       <h2>New flywheel contribution</h2>
       <ul>
-        <li><b>Video:</b> ${rec.local_video_id ?? "?"}</li>
+        <li><b>Video:</b> ${text(rec.local_video_id)}</li>
         <li><b>Frames / clips:</b> ${fileCount}</li>
-        <li><b>First flag:</b> rally ${rec.rally_index ?? "?"} — ${rec.trigger_type ?? "?"}${
-          rec.user_reason ? ` (${rec.user_reason})` : ""
+        <li><b>First flag:</b> rally ${text(rec.rally_index)} — ${text(rec.trigger_type)}${
+          rec.user_reason ? ` (${text(rec.user_reason)})` : ""
         }</li>
-        <li><b>Flag count:</b> ${rec.flag_count ?? 1}</li>
-        <li><b>When:</b> ${rec.created_at ?? ""}</li>
+        <li><b>Flag count:</b> ${text(rec.flag_count, "1")}</li>
+        <li><b>When:</b> ${text(rec.created_at, "")}</li>
       </ul>
       <p><a href="${site}/admin/flywheel">Open the flywheel dashboard →</a></p>
     `,
