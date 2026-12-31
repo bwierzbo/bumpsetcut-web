@@ -19,7 +19,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 25, 2026
+              Last Updated: December 30, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               Please read these Terms of Service (&quot;Terms&quot;) carefully
@@ -90,7 +90,11 @@ export default function TermsPage() {
               3.1 Account Creation
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
-              <li>You must create an account using Sign in with Apple</li>
+              <li>
+                You can find rallies without an account. Posting, commenting,
+                and messages need one, made with Sign in with Apple, Google, or
+                email
+              </li>
               <li>You are responsible for maintaining account security</li>
               <li>You must provide accurate and complete information</li>
               <li>
@@ -127,36 +131,32 @@ export default function TermsPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                3 video processing credits per week (resets Monday 00:00)
+                Your first 3 games: 3 videos in which the app finds rallies, of
+                any length. They are counted once per device and do not renew
               </li>
-              <li>500MB maximum video file size</li>
-              <li>WiFi-only video processing</li>
-              <li>Watermarked exported videos</li>
+              <li>Video processing while connected to the internet</li>
+              <li>Exported videos in full quality, without a watermark</li>
               <li>Access to social features</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
-              4.2 BumpSetCut Pro ($7.99/month)
+              4.2 BumpSetCut Pro
             </h3>
+            <p className="text-foreground-muted leading-relaxed mb-4">
+              Pro is sold as a monthly, a 6-month or a yearly subscription. The
+              price of each is shown in the app before you buy.
+            </p>
             <p className="text-foreground-muted leading-relaxed mb-4">
               Pro subscription includes:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                <strong>Unlimited video processing</strong> (no weekly limits)
+                <strong>Unlimited games</strong> of any length
               </li>
               <li>
-                <strong>Unlimited file sizes</strong> (process any video length)
+                <strong>Offline processing</strong> (no internet connection
+                needed)
               </li>
-              <li>
-                <strong>Cellular processing</strong> (process videos on mobile
-                data)
-              </li>
-              <li>
-                <strong>No watermarks</strong> on exported videos
-              </li>
-              <li>Priority support (future)</li>
-              <li>Advanced settings (future)</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
@@ -164,8 +164,9 @@ export default function TermsPage() {
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                Subscriptions are billed monthly through Apple&apos;s in-app
-                purchase system
+                Subscriptions are billed every month, every 6 months or every
+                year, as you choose, through Apple&apos;s in-app purchase
+                system
               </li>
               <li>
                 Payment is charged to your Apple ID account at purchase
@@ -183,7 +184,7 @@ export default function TermsPage() {
                 You can manage and cancel subscriptions in your Apple ID account
                 settings
               </li>
-              <li>No refunds for partial months or unused credits</li>
+              <li>No refunds for part of a billing period</li>
               <li>
                 Cancellation takes effect at the end of the current billing
                 period
@@ -346,7 +347,7 @@ export default function TermsPage() {
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>Share volleyball-related content</li>
-              <li>Keep content family-friendly (12+ rating)</li>
+              <li>Keep content family-friendly (13+ rating)</li>
               <li>No spam or repetitive posts</li>
               <li>No misleading or deceptive content</li>
             </ul>
@@ -517,7 +518,7 @@ export default function TermsPage() {
               The App uses Apple services including:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
-              <li>Sign in with Apple for authentication</li>
+              <li>Sign in with Apple, one of the ways to sign in</li>
               <li>In-App Purchases for subscriptions</li>
               <li>App Store for distribution</li>
             </ul>

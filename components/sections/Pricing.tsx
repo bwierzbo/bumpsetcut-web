@@ -29,6 +29,11 @@ function PlanColumn({ plan }: { plan: Plan }) {
           </span>
         )}
       </p>
+      {plan.note && (
+        <p className={cn("mt-2 text-sm", pro ? "text-on-ink-muted" : "text-foreground-muted")}>
+          {plan.note}
+        </p>
+      )}
 
       <ul className="mb-9 mt-7 flex-1 space-y-3">
         {plan.features.map((feature) => (

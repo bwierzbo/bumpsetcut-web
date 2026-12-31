@@ -104,13 +104,11 @@ Save processed rallies directly to your photo library or share them anywhere. Yo
 **Title:** Unlock Unlimited Processing
 
 **Description:**
-Go Pro for unlimited video processing, no watermarks, and cellular uploads. Perfect for serious players and coaches.
+Go Pro for unlimited games and cutting offline. Perfect for serious players and coaches.
 
 **Details:**
-- Unlimited video processing
-- No watermarks on exports
-- Upload on cellular data
-- Priority processing queue
+- Unlimited games, of any length
+- Works offline
 
 ---
 
@@ -121,7 +119,7 @@ Go Pro for unlimited video processing, no watermarks, and cellular uploads. Perf
 
 ### Step 1
 **📹 Import Your Video**
-Record a match or upload existing footage from your camera roll. BumpSetCut supports videos up to 500MB (free) or unlimited (Pro).
+Record a match or upload existing footage from your camera roll. Your first 3 games are free, whatever their length.
 
 ### Step 2
 **🤖 AI Processes Automatically**
@@ -144,35 +142,30 @@ Swipe through extracted rallies in seconds. Export your favorites to camera roll
 **Perfect for casual players**
 
 Features:
-- ✅ 3 videos per week
-- ✅ Videos up to 500MB
-- ✅ WiFi-only uploads
+- ✅ Your first 3 games, of any length
 - ✅ AI rally detection
 - ✅ TikTok-style viewer
-- ✅ Export with watermark
+- ✅ Full-quality export, no watermark
 - ✅ Community sharing
 - ✅ Custom folders
 
 CTA: **Download Free**
 
 ### Pro Plan
-**$7.99/month**
+**$7.99/month**, or $41.99 every 6 months, or $71.99 a year (U.S. prices, set in App Store Connect)
 
 **For serious players & coaches**
 
 Features:
-- ✅ **Unlimited videos**
-- ✅ **No file size limits**
-- ✅ **Cellular uploads**
-- ✅ **No watermarks**
+- ✅ **Unlimited games, of any length**
+- ✅ **Works offline**
 - ✅ AI rally detection
 - ✅ TikTok-style viewer
 - ✅ Export to camera roll
 - ✅ Community sharing
 - ✅ Custom folders
-- ✅ Priority processing
 
-CTA: **Start Free Trial**
+CTA: **Go Pro**
 
 *Cancel anytime. No commitment.*
 
@@ -227,7 +220,7 @@ BumpSetCut requires iOS 17.0 or later. It works on iPhone 12 and newer models. i
 Yes! Video processing happens entirely on your device using CoreML. No internet connection required for rally detection. Internet is only needed for uploading videos and accessing the community feed.
 
 #### How long does processing take?
-Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 14 or newer. Pro users get priority processing.
+Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 14 or newer.
 
 #### Where are my videos stored?
 Your videos are stored on your device. Processed rallies can be exported to your camera roll. If you share highlights to the community, they're hosted securely on Supabase cloud storage. Unless you turn footage sharing off, short clips of the rallies the app finds are also sent to us over Wi-Fi to improve detection.
@@ -238,13 +231,13 @@ Video processing is CPU-intensive and will use battery. We recommend processing 
 ### Account & Billing
 
 #### Is there a free trial?
-Yes! The free plan includes 3 video processing credits per week with no time limit. Try it as long as you want.
+Your first 3 games are free, whatever their length. After that you need a subscription to cut more. A video with no rallies in it doesn't use a game.
 
 #### What happens if I cancel my Pro subscription?
-You keep all processed videos on your device. You'll revert to the free plan limits (3 videos/week, watermarks). Your community highlights remain public.
+You keep all processed videos on your device. You can still watch and export them. To cut new games once your 3 free ones are used, you need Pro. Your community highlights remain public.
 
 #### Can I get a refund?
-Subscriptions are managed through the App Store. You can cancel anytime within 24 hours of purchase for a full refund. Contact Apple Support for refund requests.
+Subscriptions are managed through the App Store. Apple decides on refunds: ask for one at reportaproblem.apple.com. You can cancel anytime, and Pro stays on until the end of the period you paid for.
 
 #### Is there a team or coach discount?
 Not yet, but we're working on team plans. Contact us at support@bumpsetcut.com if you're interested in bulk licensing.
@@ -255,7 +248,7 @@ Not yet, but we're working on team plans. Contact us at support@bumpsetcut.com i
 Other users only see the highlights you post to the community feed. Unless you turn off footage sharing (Settings → Improve Detection), clips of the rallies the app finds are sent to us and watched by our team to train rally detection. They are never posted or shown to other users. See our Privacy Policy for details.
 
 #### Can I delete my account?
-Yes. Go to Settings → Account → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.
+Yes. Go to Settings → Social & Privacy → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.
 
 #### How do you handle inappropriate content?
 Users can report posts for spam, harassment, or inappropriate content. We review all reports within 24 hours. See our [Community Guidelines](https://bumpsetcut.com/community-guidelines) for details.
@@ -267,10 +260,9 @@ Never. We don't sell, rent, or share your personal information with third partie
 
 #### Why isn't my video processing?
 Common issues:
-- **Video too large:** Free users have a 500MB limit
 - **Low storage:** Processing requires 2x the original video size in free space
 - **Unsupported format:** Use MOV or MP4 formats
-- **Weekly limit reached:** Free users can process 3 videos per week
+- **Free games used:** After 3 games, cutting more needs a subscription
 
 #### The AI missed some rallies. Why?
 Rally detection works best with:
@@ -430,9 +422,8 @@ Use these CTAs throughout the site:
 
 **Conversion CTAs:**
 - Upgrade to Pro
-- Start Your Free Trial
+- Start With 3 Free Games
 - Go Unlimited
-- Remove Watermarks
 
 ---
 
@@ -462,7 +453,7 @@ BumpSetCut is an iOS application that uses artificial intelligence and computer 
 ### Key Facts
 - **Launch Date:** [Your Launch Date]
 - **Platform:** iOS 17.0+
-- **Price:** Free with Pro upgrade ($7.99/month)
+- **Price:** 3 free games, then Pro at $7.99 a month, $41.99 every 6 months or $71.99 a year
 - **Technology:** CoreML, SwiftUI, AVFoundation, Supabase
 - **Target Users:** Volleyball players, coaches, teams, and enthusiasts
 
@@ -501,7 +492,7 @@ BumpSetCut is an iOS application that uses artificial intelligence and computer 
 
 **[50-60s] CTA**
 *Visual: App Store download button*
-"Start free today. 3 videos per week, no credit card required. Download BumpSetCut now."
+"Start free today. Your first 3 games are on us. Download BumpSetCut now."
 
 *Visual: Logo + App Store badge*
 
@@ -529,12 +520,12 @@ Swipe through extracted rallies like TikTok. Slow-motion and frame-by-frame cont
 Export to camera roll or share to the BumpSetCut community feed.
 
 **Free Plan Includes:**
-✅ 3 videos per week
+✅ Your first 3 games, of any length
 ✅ AI rally detection
 ✅ TikTok-style viewer
 ✅ Export & share
 
-Need more? Upgrade to Pro for unlimited processing and no watermarks.
+Need more? Upgrade to Pro for unlimited games, offline too.
 
 Questions? Reply to this email or visit our [FAQ](https://bumpsetcut.com/faq).
 
@@ -550,22 +541,19 @@ The BumpSetCut Team
 
 Hi [Name],
 
-We noticed you've reached your weekly processing limit. You're clearly getting value from BumpSetCut! 🎉
+You've used your 3 free games. You're clearly getting value from BumpSetCut! 🎉
 
 **Upgrade to Pro and unlock:**
-- ✅ Unlimited video processing
-- ✅ No file size limits
-- ✅ Upload on cellular data
-- ✅ No watermarks on exports
-- ✅ Priority processing queue
+- ✅ Unlimited games, of any length
+- ✅ Works offline
 
-**Just $7.99/month. Cancel anytime.**
+**$7.99 a month, $41.99 every 6 months or $71.99 a year. Cancel anytime.**
 
 Ready to go unlimited?
 
 [Upgrade to Pro]
 
-Not ready yet? Your free credits reset every Monday.
+Not ready yet? The games you already have stay yours.
 
 Thanks for using BumpSetCut!
 
