@@ -19,7 +19,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 30, 2026
+              Last Updated: December 31, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               Please read these Terms of Service (&quot;Terms&quot;) carefully
@@ -134,7 +134,10 @@ export default function TermsPage() {
                 Your first 3 games: 3 videos in which the app finds rallies, of
                 any length. They are counted once per device and do not renew
               </li>
-              <li>Video processing while connected to the internet</li>
+              <li>
+                Video processing on your device, with or without an internet
+                connection
+              </li>
               <li>Exported videos in full quality, without a watermark</li>
               <li>Access to social features</li>
             </ul>
@@ -152,10 +155,6 @@ export default function TermsPage() {
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
                 <strong>Unlimited games</strong> of any length
-              </li>
-              <li>
-                <strong>Offline processing</strong> (no internet connection
-                needed)
               </li>
             </ul>
 
