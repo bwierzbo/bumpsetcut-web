@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 27, 2026
+              Last Updated: December 30, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               BumpSetCut (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
@@ -96,11 +96,6 @@ export default function PrivacyPage() {
             </p>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>
-                <strong>Notification Token:</strong> If you allow notifications
-                while signed in, the code Apple gives your device so we can
-                send them. It is removed when you sign out
-              </li>
-              <li>
                 <strong>Your Stats:</strong> If you are signed in, how many
                 rallies the App has found for you and how much time it has cut,
                 saved to your account
@@ -113,6 +108,15 @@ export default function PrivacyPage() {
                 <strong>Device Details With Training Clips:</strong> Your device
                 model, iOS version, and app version, only with clips you agreed
                 to share (section 1.4)
+              </li>
+              <li>
+                <strong>Notification Address:</strong> If you allow
+                notifications, the code Apple gives us to reach your device,
+                which kinds of notification you turned off, and a record of
+                the ones we sent about follows, comments and likes, so that
+                you don&apos;t hear of the same thing twice in a day. We
+                remove the code when you sign out, and all of it when you
+                delete your account
               </li>
             </ul>
             <p className="text-foreground-muted leading-relaxed mb-6">
@@ -369,6 +373,11 @@ export default function PrivacyPage() {
                 Apple authentication
               </li>
               <li>
+                <strong>Apple (Notifications):</strong> Delivers notifications
+                to your device. Apple receives the text of the notification,
+                such as who liked your post or what a message says
+              </li>
+              <li>
                 <strong>Google (Authentication):</strong> Handles Google
                 sign-in
               </li>
@@ -512,7 +521,10 @@ export default function PrivacyPage() {
               <li>
                 Turn footage sharing off (Settings &rarr; Improve Detection)
               </li>
-              <li>Control notification preferences</li>
+              <li>
+                Choose which notifications you get (Settings &rarr;
+                Notifications)
+              </li>
             </ul>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">

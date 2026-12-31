@@ -1,6 +1,6 @@
 # Privacy Policy for BumpSetCut
 
-**Last Updated:** December 27, 2026
+**Last Updated:** December 30, 2026
 
 BumpSetCut ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App").
 
@@ -23,7 +23,7 @@ When you use BumpSetCut, you may provide us with the following information:
 
 When you use the App, we automatically collect certain information:
 
-- **Notification Token:** If you allow notifications while signed in, the code Apple gives your device so we can send them. It is removed when you sign out
+- **Notification Address:** If you allow notifications, the code Apple gives us to reach your device, which kinds of notification you turned off, and a record of the ones we sent about follows, comments and likes, so that you don't hear of the same thing twice in a day. We remove the code when you sign out, and all of it when you delete your account
 - **Your Stats:** If you are signed in, how many rallies the App has found for you and how much time it has cut, saved to your account
 - **Details of Posted Rallies:** When you post a rally, details of it such as its length and quality score
 - **Device Details With Training Clips:** Your device model, iOS version, and app version, only with clips you agreed to share (section 1.4)
@@ -108,6 +108,7 @@ We share information with trusted third-party service providers:
 
 - **Supabase (Backend Infrastructure):** Stores user data, videos, and social content in secure PostgreSQL databases with Row Level Security
 - **Apple (Authentication):** Handles Sign in with Apple authentication
+- **Apple (Notifications):** Delivers notifications to your device. Apple receives the text of the notification, such as who liked your post or what a message says
 - **Cloud Storage:** Stores video files and rally highlights
 
 All service providers are contractually required to protect your data and use it only for the purposes we specify.
@@ -163,7 +164,7 @@ Depending on your location, you may have the following rights:
 - Block users to control who sees your content
 - Make your account private (Edit Profile → Private account)
 - Turn footage sharing off (Settings → Improve Detection)
-- Control notification preferences
+- Choose which notifications you get (Settings → Notifications)
 
 ### 6.4 Data Minimization
 - We only collect data necessary for core functionality
