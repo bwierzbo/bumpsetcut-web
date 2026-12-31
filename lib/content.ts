@@ -226,10 +226,9 @@ export const features = [
     icon: "Star" as const,
     title: "Unlock Unlimited Processing",
     description:
-      "Go Pro for unlimited games and cutting offline. Perfect for serious players and coaches.",
+      "Go Pro for unlimited games. Perfect for serious players and coaches.",
     details: [
       "Unlimited games, of any length",
-      "Works offline",
     ],
   },
 ];
@@ -285,7 +284,6 @@ export const pricing = {
     tagline: "For serious players & coaches",
     features: [
       "Unlimited games, of any length",
-      "Works offline",
       "AI rally detection",
       "Swipe-to-sort rally review",
       "Export to camera roll",
@@ -361,7 +359,7 @@ export const faqItems = [
   {
     question: "Does it work offline?",
     answer:
-      "With Pro, yes: you can process videos with no connection. The free plan needs an internet connection to process a video. Either way, rally detection runs on your iPhone, not on a server. The community feed and sharing always need a connection.",
+      "Yes. Rally detection runs on your iPhone, not on a server, so you can process videos with no connection, on the free plan too. The community feed and sharing always need a connection.",
     category: "Technical",
   },
   {
