@@ -19,7 +19,7 @@ export default function CommunityGuidelinesPage() {
               Community Guidelines
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 25, 2026
+              Last Updated: December 30, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               BumpSetCut is a community built around the love of volleyball. Our
@@ -148,7 +148,8 @@ export default function CommunityGuidelinesPage() {
               <strong>We have zero tolerance for objectionable content and
               abusive users.</strong> Content that breaks these rules is
               removed, and users who post it or abuse others are removed from
-              BumpSetCut. We review reports within 24 hours.
+              BumpSetCut. We review reports within 24 hours. We also check a new
+              account&apos;s first posts before anyone else can see them.
             </p>
             <p className="text-foreground-muted leading-relaxed mb-4">
               If you see content or behavior that violates these guidelines,
