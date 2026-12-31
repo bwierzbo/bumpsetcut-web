@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Zip, ZipPassThrough } from "fflate";
+import { requireAdmin } from "@/lib/admin";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { contributionFiles } from "@/lib/flywheel";
 
@@ -9,17 +10,18 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 // GET /api/flywheel/download/{id} — zip of that contribution's frames and clips.
-// Gated by Basic Auth (see middleware.ts). Streams with fflate so memory stays
+// For a signed-in admin only. Streams with fflate so memory stays
 // bounded to ~one frame at a time.
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  await requireAdmin();
   const { id } = await params;
 
   const { data: row, error } = await supabaseAdmin
     .from("flywheel_contributions")
-    .select("frame_urls, clip_urls")
+    .select("user_id, frame_urls, clip_urls")
     .eq("id", id)
     .single();
 

@@ -3,6 +3,7 @@ import { supabaseAdmin } from "@/lib/supabaseAdmin";
 import { AdminPage, day, Empty } from "../AdminPage";
 import { DeleteButton } from "./DeleteButton";
 import { BUTTON } from "../styles";
+import { requireAdmin } from "@/lib/admin";
 import { contributionFiles } from "@/lib/flywheel";
 
 export const dynamic = "force-dynamic";
@@ -50,6 +51,7 @@ function reasons(row: Contribution): [string, number][] {
 const files = (count: number) => `${count} file${count === 1 ? "" : "s"}`;
 
 export default async function TrainingClipsPage() {
+  await requireAdmin();
   // A failed read shows Next's error page, never an empty list.
   const { data, count, error } = await supabaseAdmin
     .from("flywheel_contributions")
