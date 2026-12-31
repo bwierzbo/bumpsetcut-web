@@ -121,7 +121,7 @@ export function ownFile(address: string | null | undefined, bucket: string, owne
   return parts[0] === owner && parts.length > 1 && !parts.some((p) => p === "" || p === "." || p === "..") ? path : null;
 }
 
-function ownFiles(addresses: (string | null | undefined)[], bucket: string, owner: string): string[] {
+export function ownFiles(addresses: (string | null | undefined)[], bucket: string, owner: string): string[] {
   return [...new Set(addresses.map((a) => ownFile(a, bucket, owner)).filter((p) => p !== null))];
 }
 

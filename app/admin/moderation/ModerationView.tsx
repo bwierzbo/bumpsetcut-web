@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { AdminPage, day, Empty } from "../AdminPage";
 import { DecisionForm } from "./DecisionForm";
+import { PostClips, PostForm, WatchedClips } from "./PostForm";
 import { LiftEmailForm, LiftForm } from "./LiftForm";
+import type { WaitingPost } from "@/lib/posts";
 import { KINDS, REPORT_REASONS, REVIEW_HOURS, SEEN_REASONS, type Action, type Case, type Report } from "@/lib/reports";
 
-export const VIEWS = ["open", "decisions", "closed"] as const;
+export const VIEWS = ["open", "posts", "decisions", "closed"] as const;
 export type View = (typeof VIEWS)[number];
 
 const OUTCOMES: Record<string, string> = {
@@ -34,6 +36,10 @@ function capital(text: string) {
 function outcome(report: Report) {
   if (report.actions.length === 0) return OUTCOMES[report.status] ?? report.status;
   return capital(report.actions.map(what).join(" and "));
+}
+
+function many(n: number, thing: string) {
+  return `${n} ${thing}${n === 1 ? "" : "s"}`;
 }
 
 function name(person: { username: string } | null) {
@@ -77,6 +83,12 @@ function Clock({ hours }: { hours: number }) {
   );
 }
 
+function Clips({ media }: { media: string[] }) {
+  return media.map((url) => (
+    <video key={url} src={url} controls playsInline preload="metadata" className="max-h-112 w-full object-contain" />
+  ));
+}
+
 function Evidence({ item }: { item: Case }) {
   const { first } = item;
   const content = first.case?.content;
@@ -92,9 +104,7 @@ function Evidence({ item }: { item: Case }) {
       {!item.exists && <p className="mb-3 font-semibold text-foreground">Its owner has already deleted it. This is the copy we kept.</p>}
       {first.reported_type !== "user_profile" && media.length > 0 && (
         <div className={`mb-4 grid gap-1 overflow-hidden rounded-xl bg-ink ${media.length > 1 ? "sm:grid-cols-2" : ""}`}>
-          {media.map((url) => (
-            <video key={url} src={url} controls playsInline preload="metadata" className="max-h-112 w-full object-contain" />
-          ))}
+          <Clips media={media} />
         </div>
       )}
       <div className="flex items-start gap-4">
@@ -212,6 +222,58 @@ function CaseCard({ item, now }: { item: Case; now: number }) {
   );
 }
 
+function PostCard({ post, now }: { post: WaitingPost; now: number }) {
+  const person = name(post.author);
+  const facts = [
+    post.location_name && `Played at ${post.location_name}`,
+    ...post.polls.map(
+      (poll) =>
+        `Poll: ${poll.question} (${[...poll.poll_options].sort((a, b) => a.sort_order - b.sort_order).map((o) => o.text).join(" / ")})`
+    ),
+  ].filter(Boolean);
+  return (
+    <li className="overflow-hidden rounded-2xl border border-border bg-white">
+      <PostClips count={post.media.length} incomplete={post.incomplete}>
+        <article aria-label={`Post by ${person}`} className="flex flex-col">
+          <WatchedClips media={post.media} />
+          <div className="p-5">
+            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              <h2 className="min-w-0 break-words text-lg font-bold tracking-tight text-foreground">{person}</h2>
+              <Clock hours={hoursSince(post.created_at, now)} />
+            </div>
+            {post.caption && <p className="mt-3 whitespace-pre-wrap break-words text-foreground">{post.caption}</p>}
+            {facts.map((fact) => (
+              <p key={fact as string} className="mt-1 break-words text-sm text-foreground-muted">
+                {fact}
+              </p>
+            ))}
+            <div className="mt-5">
+              <PostForm id={post.id} person={person} reasons={REPORT_REASONS} seenReasons={SEEN_REASONS} />
+            </div>
+          </div>
+        </article>
+      </PostClips>
+    </li>
+  );
+}
+
+function Posts({ posts, total, now }: { posts: WaitingPost[]; total: number; now: number }) {
+  if (posts.length === 0) return <Empty title="No posts are waiting" text="A new account's first three posts show here before anyone else sees them." />;
+  return (
+    <>
+      <p className="mb-5 max-w-prose text-sm text-foreground-muted">
+        Only their author sees these. After three approved posts, an account&apos;s posts go up at once.
+        {posts.length < total && ` The ${posts.length} longest waiting are shown.`}
+      </p>
+      <ul className="grid items-start gap-6 md:grid-cols-2">
+        {posts.map((post) => (
+          <PostCard key={post.id} post={post} now={now} />
+        ))}
+      </ul>
+    </>
+  );
+}
+
 function Decisions({ standing, now }: { standing: Action[]; now: number }) {
   return (
     <>
@@ -276,6 +338,7 @@ export function ModerationView({
   view,
   cases,
   total,
+  posts,
   closed,
   standing,
   now,
@@ -283,14 +346,20 @@ export function ModerationView({
   view: View;
   cases: Case[];
   total: number;
+  posts: { posts: WaitingPost[]; total: number };
   closed: Report[];
   standing: Action[];
   now: number;
 }) {
   const shown = cases.reduce((n, item) => n + item.reports.length, 0);
-  const longest = Math.max(0, ...cases.map((item) => hoursSince(item.reports[0].created_at, now)));
+  const longest = Math.max(
+    0,
+    ...[...cases.map((item) => item.reports[0]), ...posts.posts].map((waiting) => hoursSince(waiting.created_at, now))
+  );
+  const waiting = [total > 0 && many(total, "report"), posts.total > 0 && many(posts.total, "post")].filter(Boolean);
   const tabs: [View, string][] = [
-    ["open", `Open (${total})`],
+    ["open", `Reports (${total})`],
+    ["posts", `New posts (${posts.total})`],
     ["decisions", `In force (${standing.length})`],
     ["closed", "Closed"],
   ];
@@ -298,23 +367,23 @@ export function ModerationView({
   return (
     <AdminPage
       current="/admin/moderation"
-      title={total === 0 ? "No reports are waiting" : `${total} report${total === 1 ? "" : "s"} to review`}
+      title={waiting.length === 0 ? "Nothing is waiting" : `${waiting.join(" and ")} to review`}
       lead={
-        total > 0 && (
+        waiting.length > 0 && (
           <>
             We promise an answer within {REVIEW_HOURS} hours. The longest wait: {timeLeft(longest).toLowerCase()}.
-            {shown < total && ` ${shown} are shown: the urgent ones, then the longest waiting.`}
+            {shown < total && ` ${shown} reports are shown: the urgent ones, then the longest waiting.`}
           </>
         )
       }
     >
-      <nav aria-label="Reports" className="mb-6 mt-6 flex gap-6 border-b border-border">
+      <nav aria-label="Reports" className="mb-6 mt-6 flex gap-4 overflow-x-auto border-b border-border sm:gap-6">
         {tabs.map(([key, label]) => (
           <Link
             key={key}
             href={key === "open" ? "/admin/moderation" : `/admin/moderation?view=${key}`}
             aria-current={key === view ? "page" : undefined}
-            className={`-mb-px flex min-h-11 items-center border-b-2 text-sm font-semibold transition-colors ${
+            className={`-mb-px flex min-h-11 shrink-0 items-center border-b-2 text-sm font-semibold transition-colors ${
               key === view ? "border-primary text-foreground" : "border-transparent text-foreground-muted hover:text-foreground"
             }`}
           >
@@ -339,6 +408,7 @@ export function ModerationView({
             </ul>
           </>
         ))}
+      {view === "posts" && <Posts {...posts} now={now} />}
       {view === "decisions" && <Decisions standing={standing} now={now} />}
       {view === "closed" && <Closed reports={closed} />}
     </AdminPage>

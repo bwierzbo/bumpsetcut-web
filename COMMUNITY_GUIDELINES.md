@@ -1,7 +1,7 @@
 # BumpSetCut Community Guidelines
 
 **Effective Date:** February 11, 2025
-**Last Updated:** December 25, 2026
+**Last Updated:** December 30, 2026
 
 ---
 
@@ -153,6 +153,8 @@ When you report content:
 2. **Human review** - Our team reviews reports within 24 hours
 3. **Decision** - Content may be removed, user may be warned, suspended, or banned
 4. **Appeal** - Users can appeal decisions (see below)
+
+We also check a new account's first posts before anyone else can see them.
 
 ### Enforcement Actions
 

@@ -220,6 +220,7 @@ We use Supabase for backend infrastructure. Supabase's privacy policy: https://s
 To maintain a safe community, we:
 
 - Review content reports submitted by users
+- Look at a new account's first posts before anyone else can see them, also if the account is private
 - Use automated detection for spam and inappropriate content
 - May access reported content to investigate violations
 - Keep a copy of what was reported, as it was at that moment, for our moderators only; it is deleted with the account it is about

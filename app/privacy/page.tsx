@@ -700,6 +700,10 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>Review content reports submitted by users</li>
               <li>
+                Look at a new account&apos;s first posts before anyone else can
+                see them, also if the account is private
+              </li>
+              <li>
                 Use automated detection for spam and inappropriate content
               </li>
               <li>May access reported content to investigate violations</li>
