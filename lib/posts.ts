@@ -13,6 +13,8 @@ export interface WaitingPost {
   author: { username: string } | null;
   polls: { question: string; poll_options: { text: string; sort_order: number }[] }[];
   media: string[];
+  /** A clip of it cannot be shown here, so nobody can say that it is fine. */
+  incomplete: boolean;
 }
 
 interface Files {
@@ -37,11 +39,13 @@ export async function waitingPosts(): Promise<{ posts: WaitingPost[]; total: num
     .limit(30);
   if (error) throw new Error(error.message);
   const posts = await Promise.all(
-    (data as unknown as (Omit<WaitingPost, "media"> & Files)[]).map(async ({ author_id, mux_playback_id, video_urls, ...post }) => {
+    (data as unknown as (Omit<WaitingPost, "media" | "incomplete"> & Files)[]).map(async ({ author_id, mux_playback_id, video_urls, ...post }) => {
       const files = filesOf({ author_id, mux_playback_id, video_urls });
       const signed = files.length ? (await supabaseAdmin.storage.from("videos").createSignedUrls(files, 3600)).data : [];
       const polls = [post.polls ?? []].flat();
-      return { ...post, polls, media: (signed ?? []).filter((file) => !file.error && file.signedUrl).map((file) => file.signedUrl) };
+      const media = (signed ?? []).filter((file) => !file.error && file.signedUrl).map((file) => file.signedUrl);
+      const clips = new Set([mux_playback_id, ...(video_urls ?? [])].filter(Boolean)).size;
+      return { ...post, polls, media, incomplete: media.length === 0 || media.length < clips };
     })
   );
   return { posts, total: count ?? posts.length };

@@ -9,15 +9,28 @@ export const runtime = "nodejs";
 /** The ids of waiting posts nobody has been told of. A failure here is only
  *  logged: it must not hold back a report. */
 async function unseenPosts(): Promise<string[]> {
-  const waiting = await supabaseAdmin.from("highlights").select("id").eq("waiting", true).order("created_at").limit(100);
-  const ids = (waiting.data ?? []).map((row) => row.id as string);
-  const unseen =
-    ids.length === 0
-      ? waiting
-      : await supabaseAdmin.from("post_reviews").select("id:highlight_id").in("highlight_id", ids).is("alerted_at", null).order("highlight_id");
-  const error = waiting.error ?? unseen.error;
-  if (error) console.error("reports/notify: waiting posts:", error.message);
-  return error ? [] : (unseen.data ?? []).map((row) => row.id as string);
+  const unseen = await supabaseAdmin
+    .from("post_reviews")
+    .select("highlight_id")
+    .is("alerted_at", null)
+    .is("approved_at", null)
+    .order("highlight_id")
+    .limit(100);
+  const ids = (unseen.data ?? []).map((row) => row.highlight_id as string);
+  if (!unseen.error && ids.length === 0) return [];
+  const waiting = unseen.error ? unseen : await supabaseAdmin.from("highlights").select("id").eq("waiting", true).in("id", ids).order("id");
+  if (waiting.error) {
+    console.error("reports/notify: waiting posts:", waiting.error.message);
+    return [];
+  }
+  const posts = (waiting.data as { id: string }[]).map((row) => row.id);
+  // Deleted before anyone was told: marked, or they would fill the next hundred.
+  const gone = ids.filter((id) => !posts.includes(id));
+  if (gone.length > 0) {
+    const { error } = await supabaseAdmin.from("post_reviews").update({ alerted_at: new Date().toISOString() }).in("highlight_id", gone);
+    if (error) console.error("reports/notify: deleted posts:", error.message);
+  }
+  return posts;
 }
 
 // Emails admin@bumpsetcut.com about reports and waiting first posts nobody has

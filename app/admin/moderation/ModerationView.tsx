@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AdminPage, day, Empty } from "../AdminPage";
 import { DecisionForm } from "./DecisionForm";
-import { PostForm } from "./PostForm";
+import { PostClips, PostForm, WatchedClips } from "./PostForm";
 import { LiftEmailForm, LiftForm } from "./LiftForm";
 import type { WaitingPost } from "@/lib/posts";
 import { KINDS, REPORT_REASONS, REVIEW_HOURS, SEEN_REASONS, type Action, type Case, type Report } from "@/lib/reports";
@@ -233,27 +233,26 @@ function PostCard({ post, now }: { post: WaitingPost; now: number }) {
   ].filter(Boolean);
   return (
     <li className="overflow-hidden rounded-2xl border border-border bg-white">
-      <article aria-label={`Post by ${person}`} className="flex flex-col">
-        <div className={`grid gap-1 bg-ink ${post.media.length > 1 ? "grid-cols-2" : ""}`}>
-          <Clips media={post.media} />
-        </div>
-        <div className="p-5">
-          <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-            <h2 className="min-w-0 break-words text-lg font-bold tracking-tight text-foreground">{person}</h2>
-            <Clock hours={hoursSince(post.created_at, now)} />
+      <PostClips count={post.media.length} incomplete={post.incomplete}>
+        <article aria-label={`Post by ${person}`} className="flex flex-col">
+          <WatchedClips media={post.media} />
+          <div className="p-5">
+            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              <h2 className="min-w-0 break-words text-lg font-bold tracking-tight text-foreground">{person}</h2>
+              <Clock hours={hoursSince(post.created_at, now)} />
+            </div>
+            {post.caption && <p className="mt-3 whitespace-pre-wrap break-words text-foreground">{post.caption}</p>}
+            {facts.map((fact) => (
+              <p key={fact as string} className="mt-1 break-words text-sm text-foreground-muted">
+                {fact}
+              </p>
+            ))}
+            <div className="mt-5">
+              <PostForm id={post.id} person={person} reasons={REPORT_REASONS} seenReasons={SEEN_REASONS} />
+            </div>
           </div>
-          {post.media.length === 0 && <p className="mt-3 text-sm text-red-700">Its video can&apos;t be played, so it can&apos;t be approved.</p>}
-          {post.caption && <p className="mt-3 whitespace-pre-wrap break-words text-foreground">{post.caption}</p>}
-          {facts.map((fact) => (
-            <p key={fact as string} className="mt-1 break-words text-sm text-foreground-muted">
-              {fact}
-            </p>
-          ))}
-          <div className="mt-5">
-            <PostForm id={post.id} canApprove={post.media.length > 0} person={person} reasons={REPORT_REASONS} seenReasons={SEEN_REASONS} />
-          </div>
-        </div>
-      </article>
+        </article>
+      </PostClips>
     </li>
   );
 }
