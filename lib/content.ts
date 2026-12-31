@@ -355,19 +355,19 @@ export const faqItems = [
   {
     question: "What devices are supported?",
     answer:
-      "BumpSetCut requires iOS 26 or later and runs on recent iPhone models. iPad support coming soon.",
+      "BumpSetCut runs on iPhones with iOS 18 or later. Newer iPhones process videos faster.",
     category: "Technical",
   },
   {
     question: "Does it work offline?",
     answer:
-      "Yes! Video processing happens entirely on your device using CoreML. No internet connection required for rally detection. Internet is only needed for uploading videos and accessing the community feed.",
+      "With Pro, yes: you can process videos with no connection. The free plan needs an internet connection to process a video. Either way, rally detection runs on your iPhone, not on a server. The community feed and sharing always need a connection.",
     category: "Technical",
   },
   {
     question: "How long does processing take?",
     answer:
-      "Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 15 or newer.",
+      "It depends on the video and your iPhone. As a guide, expect about as long as the video itself: a 22-minute video took about 19 minutes on an iPhone 16 Pro Max.",
     category: "Technical",
   },
   {
