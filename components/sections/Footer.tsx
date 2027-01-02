@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram } from "lucide-react";
+import { Facebook, Instagram, Youtube } from "lucide-react";
 import Container from "@/components/ui/Container";
 import { footerLinks, siteConfig } from "@/lib/content";
 
@@ -67,6 +67,24 @@ export default function Footer() {
                 className="hover:text-white transition-colors"
               >
                 <TikTokIcon className="w-5 h-5" />
+              </a>
+              <a
+                href={siteConfig.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="hover:text-white transition-colors"
+              >
+                <Youtube className="w-5 h-5" />
+              </a>
+              <a
+                href={siteConfig.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="hover:text-white transition-colors"
+              >
+                <Facebook className="w-5 h-5" />
               </a>
             </div>
           </div>

@@ -171,27 +171,6 @@ CTA: **Go Pro**
 
 ---
 
-## Social Proof / Testimonials
-
-### Section Title
-**Trusted by Players and Coaches**
-
-### Testimonial 1
-*"BumpSetCut saved me hours of video review. I can now focus on analyzing plays instead of searching for them."*
-— **Sarah M.**, Beach Volleyball Coach
-
-### Testimonial 2
-*"The AI detection is surprisingly accurate. It catches rallies I would have missed scrolling through manually."*
-— **Jake T.**, Club Player
-
-### Testimonial 3
-*"Love the TikTok-style interface. Makes reviewing game footage actually fun instead of a chore."*
-— **Emily R.**, College Athlete
-
-*(Note: Replace with real testimonials once you have beta testers)*
-
----
-
 ## FAQ Section
 
 ### General Questions

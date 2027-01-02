@@ -1,6 +1,6 @@
 # Privacy Policy for BumpSetCut
 
-**Last Updated:** December 30, 2026
+**Last Updated:** January 1, 2027
 
 BumpSetCut ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App").
 
@@ -54,6 +54,18 @@ How this works:
 - Clips show whoever is in your video. If the people you record would not want that, turn sharing off.
 - Turning sharing off stops further clips and deletes any still waiting on your device. It does not delete clips already sent.
 - Deleting your account deletes your clips and their records from our servers. Clips we have already copied into a training set are removed when you ask: email privacy@bumpsetcut.com. A model that was already trained on a clip is not changed by removing the clip.
+
+### 1.5 Launch Email List on Our Website
+
+Until the App is on the App Store, you can leave your email address at bumpsetcut.com to hear when it is out. This is separate from an account in the App.
+
+- **What we keep:** your email address, the date you signed up, and which of our social media links brought you to the website (Instagram, TikTok, YouTube or Facebook), if one did. We use no tracking cookies for this.
+- **Why:** to send you one email when the App is on the App Store. We use the list for nothing else, and we don't sell it. It is stored with our backend provider (Supabase), and the service that delivers the email gets your address only to deliver it.
+- **How long:** we delete the list within 30 days after we send that email.
+- **Leaving sooner:** email privacy@bumpsetcut.com at any time and we delete your address.
+- **Age:** the list is for people aged 13 and up.
+
+To stop misuse of the form, our server counts tries from the same internet address for a short time. We do not save that address with your sign-up.
 
 ## 2. How We Use Your Information
 
@@ -130,6 +142,7 @@ We retain your information for as long as necessary to provide our services:
 - **Active Accounts:** Data retained while your account is active
 - **Deleted Accounts:** Personal data deleted within 30 days of account deletion, except the code kept for a banned email address (section 12)
 - **Footage Shared for Training:** Kept until you delete your account or ask us to delete it (section 1.4)
+- **Launch Email List:** Deleted within 30 days after the launch email, or sooner if you ask (section 1.5)
 - **Legal Obligations:** Some data may be retained longer if required by law
 - **Aggregated Data:** Anonymized usage statistics may be retained indefinitely
 

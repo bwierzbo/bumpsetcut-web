@@ -60,7 +60,7 @@ export default function Button({
   if (comingSoon) {
     return (
       <span className={classes} aria-disabled="true">
-        {size === "sm" ? "Coming soon" : "Coming soon to the App Store"}
+        Coming soon to the App Store
       </span>
     );
   }
@@ -69,6 +69,7 @@ export default function Button({
     return (
       <motion.a
         href={href}
+        onClick={onClick}
         target={target}
         rel={rel}
         className={classes}

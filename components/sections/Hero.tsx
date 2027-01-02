@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import SignupForm from "@/components/ui/SignupForm";
 import Phone from "@/components/device/Phone";
 import { hero, siteConfig } from "@/lib/content";
 import { demoGame } from "@/lib/demo";
@@ -69,20 +70,22 @@ export default function Hero() {
             >
               {hero.body}
             </p>
-            <div data-fade className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button
-                variant="primary"
-                size="lg"
-                href={siteConfig.appStoreUrl}
-                comingSoon={siteConfig.appStoreComingSoon}
-                              >
-                Download on the App Store
-              </Button>
+            {siteConfig.appStoreComingSoon && (
+              <div data-fade id="get-notified" className="mt-7 scroll-mt-24 md:mt-9">
+                <SignupForm buttonClass="bg-primary-dark text-white hover:bg-[#1D4ED8]" />
+              </div>
+            )}
+            <div data-fade className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+              {!siteConfig.appStoreComingSoon && (
+                <Button variant="primary" size="lg" href={siteConfig.appStoreUrl}>
+                  Download on the App Store
+                </Button>
+              )}
               <Button
                 variant="outline"
                 size="lg"
                 href="#how-it-works"
-                className="border-white/40 text-white hover:border-white hover:bg-white hover:text-ink"
+                className="border-white/40 text-white hover:border-white hover:bg-white hover:text-ink!"
               >
                 See how it works
               </Button>

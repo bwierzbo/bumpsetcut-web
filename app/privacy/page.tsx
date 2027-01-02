@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: December 30, 2026
+              Last Updated: January 1, 2027
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               BumpSetCut (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
@@ -215,6 +215,52 @@ export default function PrivacyPage() {
                 by removing the clip.
               </li>
             </ul>
+
+            <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
+              1.5 Launch Email List on Our Website
+            </h3>
+            <p className="text-foreground-muted leading-relaxed mb-4">
+              Until the App is on the App Store, you can leave your email
+              address at bumpsetcut.com to hear when it is out. This is separate
+              from an account in the App.
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
+              <li>
+                <strong>What we keep:</strong> your email address, the date you
+                signed up, and which of our social media links brought you to
+                the website (Instagram, TikTok, YouTube or Facebook), if one
+                did. We use no tracking cookies for this.
+              </li>
+              <li>
+                <strong>Why:</strong> to send you one email when the App is on
+                the App Store. We use the list for nothing else, and we
+                don&apos;t sell it. It is stored with our backend provider
+                (Supabase), and the service that delivers the email gets your
+                address only to deliver it.
+              </li>
+              <li>
+                <strong>How long:</strong> we delete the list within 30 days
+                after we send that email.
+              </li>
+              <li>
+                <strong>Leaving sooner:</strong> email{" "}
+                <a
+                  href="mailto:privacy@bumpsetcut.com"
+                  className="text-primary hover:text-primary-dark underline"
+                >
+                  privacy@bumpsetcut.com
+                </a>{" "}
+                at any time and we delete your address.
+              </li>
+              <li>
+                <strong>Age:</strong> the list is for people aged 13 and up.
+              </li>
+            </ul>
+            <p className="text-foreground-muted leading-relaxed mb-6">
+              To stop misuse of the form, our server counts tries from the same
+              internet address for a short time. We do not save that address
+              with your sign-up.
+            </p>
 
             {/* Section 2 */}
             <h2 className="text-2xl font-bold text-secondary mt-10 mb-4">
@@ -434,6 +480,10 @@ export default function PrivacyPage() {
               <li>
                 <strong>Footage Shared for Training:</strong> Kept until you
                 delete your account or ask us to delete it (section 1.4)
+              </li>
+              <li>
+                <strong>Launch Email List:</strong> Deleted within 30 days after
+                the launch email, or sooner if you ask (section 1.5)
               </li>
               <li>
                 <strong>Legal Obligations:</strong> Some data may be retained
