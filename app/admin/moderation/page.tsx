@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ModerationView, VIEWS } from "./ModerationView";
 import { requireAdmin } from "@/lib/admin";
 import { waitingPosts } from "@/lib/posts";
+import { signupCounts } from "@/lib/signups";
 import { closedReports, openCases, standingActions } from "@/lib/reports";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,14 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
   await requireAdmin();
   const { view } = await searchParams;
   // A failed read shows Next's error page, never an empty list.
-  const [{ cases, total }, posts, closed, standing] = await Promise.all([openCases(), waitingPosts(), closedReports(), standingActions()]);
+  // The launch list is the exception: it must not keep a report from being seen.
+  const [{ cases, total }, posts, closed, standing, signups] = await Promise.all([
+    openCases(),
+    waitingPosts(),
+    closedReports(),
+    standingActions(),
+    signupCounts(),
+  ]);
 
   return (
     <ModerationView
@@ -22,6 +30,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       posts={posts}
       closed={closed}
       standing={standing}
+      signups={signups}
       // eslint-disable-next-line react-hooks/purity -- rendered per request on the server
       now={Date.now()}
     />

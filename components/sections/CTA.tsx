@@ -1,5 +1,6 @@
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import SignupForm from "@/components/ui/SignupForm";
 import { closing, siteConfig } from "@/lib/content";
 
 export default function CTA() {
@@ -10,20 +11,20 @@ export default function CTA() {
           {closing.headline}
         </h2>
         <p className="mt-6 max-w-xl text-lg text-white/85">{closing.body}</p>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <Button
-            variant="light"
-            size="lg"
-            href={siteConfig.appStoreUrl}
-            comingSoon={siteConfig.appStoreComingSoon}
-          >
-            Download on the App Store
-          </Button>
+        {siteConfig.appStoreComingSoon && (
+          <SignupForm className="mt-9" buttonClass="bg-ink text-white hover:bg-ink-raised" />
+        )}
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          {!siteConfig.appStoreComingSoon && (
+            <Button variant="light" size="lg" href={siteConfig.appStoreUrl}>
+              Download on the App Store
+            </Button>
+          )}
           <Button
             variant="outline"
             size="lg"
             href="#how-it-works"
-            className="border-white/70 text-white hover:bg-white hover:text-primary-dark"
+            className="border-white/70 text-white hover:bg-white hover:text-primary-dark!"
           >
             See how it works
           </Button>

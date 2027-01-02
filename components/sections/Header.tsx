@@ -7,7 +7,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { navLinks, siteConfig } from "@/lib/content";
+import { launchList, navLinks, siteConfig } from "@/lib/content";
 
 /**
  * `overDark`: the page opens on a dark section (the home hero), so the bar
@@ -35,6 +35,10 @@ export default function Header({ overDark = false }: { overDark?: boolean }) {
   // Section links only resolve on the home page.
   const resolve = (href: string) =>
     href.startsWith("#") && !overDark ? `/${href}` : href;
+
+  const getApp = siteConfig.appStoreComingSoon
+    ? { href: resolve("#get-notified"), label: launchList.header }
+    : { href: siteConfig.appStoreUrl, label: "Download" };
 
   return (
     <header
@@ -76,10 +80,9 @@ export default function Header({ overDark = false }: { overDark?: boolean }) {
             <Button
               variant="primary"
               size="sm"
-              href={siteConfig.appStoreUrl}
-              comingSoon={siteConfig.appStoreComingSoon}
+              href={getApp.href}
             >
-              Download
+              {getApp.label}
             </Button>
           </div>
 
@@ -111,11 +114,11 @@ export default function Header({ overDark = false }: { overDark?: boolean }) {
               <Button
                 variant="primary"
                 size="lg"
-                href={siteConfig.appStoreUrl}
-                comingSoon={siteConfig.appStoreComingSoon}
+                href={getApp.href}
+                onClick={() => setMobileOpen(false)}
                 className="w-full"
               >
-                Download
+                {getApp.label}
               </Button>
             </div>
           </div>

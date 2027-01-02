@@ -4,6 +4,7 @@ import { DecisionForm } from "./DecisionForm";
 import { PostClips, PostForm, WatchedClips } from "./PostForm";
 import { LiftEmailForm, LiftForm } from "./LiftForm";
 import type { WaitingPost } from "@/lib/posts";
+import type { signupCounts } from "@/lib/signups";
 import { KINDS, REPORT_REASONS, REVIEW_HOURS, SEEN_REASONS, type Action, type Case, type Report } from "@/lib/reports";
 
 export const VIEWS = ["open", "posts", "decisions", "closed"] as const;
@@ -80,6 +81,30 @@ function Clock({ hours }: { hours: number }) {
         />
       </div>
     </div>
+  );
+}
+
+type Signups = Awaited<ReturnType<typeof signupCounts>>;
+
+function LaunchList({ signups }: { signups: Signups }) {
+  return (
+    <section aria-labelledby="launch-list" className="mt-12 border-t border-border pt-6">
+      <h2 id="launch-list" className="font-bold text-foreground">
+        Launch list{signups && `: ${many(signups.total, "email")}`}
+      </h2>
+      {signups ? (
+        <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {signups.sources.map(([source, number]) => (
+            <div key={source} className="flex gap-1.5">
+              <dt className="text-foreground-muted">{source}</dt>
+              <dd className="font-semibold tabular-nums text-foreground">{number}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="mt-1 text-sm text-foreground-muted">It could not be read just now. Reload to try again.</p>
+      )}
+    </section>
   );
 }
 
@@ -341,6 +366,7 @@ export function ModerationView({
   posts,
   closed,
   standing,
+  signups,
   now,
 }: {
   view: View;
@@ -349,6 +375,7 @@ export function ModerationView({
   posts: { posts: WaitingPost[]; total: number };
   closed: Report[];
   standing: Action[];
+  signups: Signups;
   now: number;
 }) {
   const shown = cases.reduce((n, item) => n + item.reports.length, 0);
@@ -411,6 +438,7 @@ export function ModerationView({
       {view === "posts" && <Posts {...posts} now={now} />}
       {view === "decisions" && <Decisions standing={standing} now={now} />}
       {view === "closed" && <Closed reports={closed} />}
+      <LaunchList signups={signups} />
     </AdminPage>
   );
 }

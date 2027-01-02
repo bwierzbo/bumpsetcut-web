@@ -16,6 +16,8 @@ export const siteConfig = {
     instagram: "@bumpsetcut",
     twitter: "@bumpsetcut",
     tiktok: "@bumpsetcut",
+    youtube: "https://www.youtube.com/@BumpSetCut",
+    facebook: "https://www.facebook.com/profile.php?id=61598437225047",
   },
 };
 
@@ -24,6 +26,20 @@ export const hero = {
   body: "BumpSetCut finds every rally in your game video, cuts the dead time between them, and hands you the rallies one at a time to keep or toss.",
   videoLabel:
     "Screen recording of BumpSetCut finishing a video, then swiping through its rallies",
+};
+
+// The email box that stands in for the App Store button while appStoreComingSoon
+// is true. It promises one email: don't use the list for anything else.
+export const launchList = {
+  title: "Be first to get it.",
+  placeholder: "Your email",
+  button: "Tell me when it's out",
+  note: "One email when BumpSetCut is on the App Store. Nothing else. For ages 13 and up.",
+  // Also for an address already on the list, so nobody can test who is on it.
+  done: "You're on the list. We'll email you the day it's out.",
+  badEmail: "That email doesn't look right. Check it and try again.",
+  failed: "That didn't go through. Try again in a minute.",
+  header: "Get notified",
 };
 
 // The scroll story. These are a real sequence, shown in order.
@@ -294,30 +310,6 @@ export const pricing = {
     highlighted: true,
   },
 };
-
-export const testimonials = [
-  {
-    quote:
-      "BumpSetCut saved me hours of video review. I can now focus on analyzing plays instead of searching for them.",
-    name: "Sarah M.",
-    role: "Beach Volleyball Coach",
-    rating: 5,
-  },
-  {
-    quote:
-      "The AI detection is surprisingly accurate. It catches rallies I would have missed scrolling through manually.",
-    name: "Jake T.",
-    role: "Club Player",
-    rating: 5,
-  },
-  {
-    quote:
-      "Love the TikTok-style interface. Makes reviewing game footage actually fun instead of a chore.",
-    name: "Emily R.",
-    role: "College Athlete",
-    rating: 5,
-  },
-];
 
 export const faqItems = [
   {
